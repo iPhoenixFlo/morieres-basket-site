@@ -51,21 +51,49 @@
     return '<p class="mbc-bq-prix">' + prix(p.prixMin) + "</p>";
   }
 
+  /* "6 ans à 3XL", ou la taille seule s'il n'y en a qu'une. */
+  function blocTailles(t) {
+    if (!t || !t.length) return "";
+    var plage = t.length === 1 ? t[0] : t[0] + " à " + t[t.length - 1];
+    return '<p class="mbc-bq-tailles">Tailles ' + txt(plage) + "</p>";
+  }
+
+  function blocCouleurs(p) {
+    var c = p.couleurs || [];
+    if (c.length < 1) return "";
+    return '<div class="mbc-bq-couleurs">' + c.map(function (x) {
+      return '<a class="mbc-bq-pastille" href="' + txt(x.url) + '" target="_blank" rel="noopener"' +
+        ' title="' + txt(x.nom) + '" aria-label="' + txt(p.nom + " " + x.nom) + '"' +
+        ' style="background:' + txt(x.teinte) + '"></a>';
+    }).join("") +
+    (c.length > 1 ? '<span class="mbc-bq-nbcoul">' + c.length + " coloris</span>" : '<span class="mbc-bq-nbcoul">' + txt(c[0].nom) + "</span>") +
+    "</div>";
+  }
+
+  function badgeFlocage(f) {
+    if (!f) return "";
+    var quoi = f.nom && f.numero ? "nom + n°" : f.nom ? "nom" : "n°";
+    return '<span class="mbc-bq-flocage" title="Nom et numéro au dos en option, à choisir sur la fiche">Flocage ' + quoi + "</span>";
+  }
+
   function carte(p) {
     var indispo = !p.disponible;
+    var lien = ' href="' + txt(p.url) + '" target="_blank" rel="noopener"';
     return (
-      '<a class="mbc-bq-carte' + (indispo ? " mbc-bq-indispo" : "") + '" href="' + txt(p.url) +
-      '" target="_blank" rel="noopener" data-famille="' + txt(p.famille) + '">' +
-        '<div class="mbc-bq-visuel">' +
-          (p.image ? '<img src="' + txt(p.image) + '" alt="' + txt(p.alt) + '" loading="lazy" width="300" height="300">' : "") +
-        "</div>" +
+      '<article class="mbc-bq-carte' + (indispo ? " mbc-bq-indispo" : "") + '" data-famille="' + txt(p.famille) + '">' +
+        '<a class="mbc-bq-visuel"' + lien + ' tabindex="-1" aria-hidden="true">' +
+          (p.image ? '<img src="' + txt(p.image) + '" alt="" loading="lazy" width="300" height="300">' : "") +
+          badgeFlocage(p.flocage) +
+        "</a>" +
         '<div class="mbc-bq-corps">' +
           '<p class="mbc-bq-fam">' + txt(p.famille) + "</p>" +
-          '<h3 class="mbc-bq-nom">' + txt(p.nom) + "</h3>" +
+          '<h3 class="mbc-bq-nom"><a' + lien + ">" + txt(p.nom) + "</a></h3>" +
+          blocCouleurs(p) +
+          blocTailles(p.tailles) +
           blocPrix(p) +
-          '<span class="mbc-bq-btn">' + (indispo ? "Indisponible" : "Commander " + FLECHE) + "</span>" +
+          '<a class="mbc-bq-btn"' + lien + ">" + (indispo ? "Indisponible" : "Commander " + FLECHE) + "</a>" +
         "</div>" +
-      "</a>"
+      "</article>"
     );
   }
 

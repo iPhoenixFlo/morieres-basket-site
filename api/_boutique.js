@@ -77,6 +77,47 @@ function euros(centimes, unite) {
   return v / Math.pow(10, Number.isFinite(unite) ? unite : 2);
 }
 
+/* Couleurs : WooCommerce ne transmet que le nom du terme, pas sa
+   teinte. On la déduit du nom, avec un gris neutre pour l'inconnu. */
+const TEINTES = {
+  blanc: "#FFFFFF", noir: "#17181A", rouge: "#BA2A2F", bleu: "#1F4FA3",
+  marine: "#1B2A4A", "bleu-marine": "#1B2A4A", gris: "#9A9EA5", "gris-chine": "#B4B7BC",
+  vert: "#1D7A55", jaune: "#F2C230", orange: "#E8742A", rose: "#E58BB0", violet: "#6B3FA0",
+  bordeaux: "#6E1423", beige: "#D9C7A7", kaki: "#6B6B3A",
+};
+
+function sansAccents(s) {
+  return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+function teinte(terme) {
+  const cle = sansAccents(terme.slug || terme.name).replace(/\s+/g, "-");
+  return TEINTES[cle] || TEINTES[cle.split("-")[0]] || "#C9CCD1";
+}
+
+/* Tailles rangées dans l'ordre d'un vestiaire, pas dans l'ordre alphabétique. */
+const RANG_TAILLES = ["4 ans", "6 ans", "8 ans", "10 ans", "12 ans", "14 ans", "16 ans",
+  "XXS", "XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL", "5XL"];
+
+function rangTaille(t) {
+  const i = RANG_TAILLES.findIndex((x) => sansAccents(x) === sansAccents(t));
+  return i === -1 ? 99 : i;
+}
+
+function attribut(p, motif) {
+  return (p.attributes || []).find((a) => motif.test(sansAccents(a.name || a.taxonomy)));
+}
+
+/* Le flocage est une option du partenaire (extension de personnalisation)
+   que l'API ne détaille pas : on la repère dans la description du produit. */
+function flocage(p) {
+  const texte = sansAccents(decoder(`${p.short_description || ""} ${p.description || ""}`.replace(/<[^>]+>/g, " ")));
+  if (!/personnalis|flocage|floque|au dos/.test(texte)) return null;
+  const nom = /\bnom\b/.test(texte);
+  const numero = /numero/.test(texte);
+  return nom || numero ? { nom, numero } : null;
+}
+
 function alleger(p) {
   const pr = p.prices || {};
   const unite = Number(pr.currency_minor_unit);
@@ -98,6 +139,19 @@ function alleger(p) {
     prixMax: max,
     promo: !!p.on_sale,
     disponible: p.is_in_stock !== false && p.is_purchasable !== false,
+    couleurs: (attribut(p, /couleur|color/)?.terms || []).map((t) => ({
+      nom: decoder(t.name),
+      teinte: teinte(t),
+      /* WooCommerce présélectionne la couleur sur la fiche avec ce paramètre. */
+      url: attribut(p, /couleur|color/).taxonomy
+        ? `${p.permalink}?attribute_${attribut(p, /couleur|color/).taxonomy}=${encodeURIComponent(t.slug)}`
+        : p.permalink,
+    })),
+    tailles: (attribut(p, /taille|size/)?.terms || [])
+      .map((t) => decoder(t.name))
+      .filter((t) => !/unique/i.test(t))
+      .sort((a, b) => rangTaille(a) - rangTaille(b)),
+    flocage: flocage(p),
   };
 }
 
