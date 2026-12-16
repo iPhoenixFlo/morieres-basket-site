@@ -1,0 +1,83 @@
+/* ============================================================
+   MBC - BANDEAU DÉFILANT DES ÉQUIPES (sous le header de l'accueil)
+   ------------------------------------------------------------
+   Une ligne par équipe : classement, dernier score, prochain match.
+   Sélecteurs préfixés .mbcbe-, le bloc ne peut rien casser ailleurs.
+   ============================================================ */
+
+/* Place réservée pendant le chargement : la page ne saute pas. */
+.mbc-bandeau-equipes{min-height:46px;background:#BA2A2F;}
+@media (max-width:640px){.mbc-bandeau-equipes{min-height:42px;}}
+
+.mbcbe{
+  --rouge:#BA2A2F;
+  --encre:#17181A;
+  font-family:'Barlow',system-ui,sans-serif;
+  background:var(--rouge);
+  color:#fff;
+  display:flex;align-items:stretch;
+  height:46px;overflow:hidden;position:relative;
+  animation:mbcbe-arrivee .6s cubic-bezier(.2,.8,.2,1) both;
+}
+.mbcbe *{box-sizing:border-box;}
+@keyframes mbcbe-arrivee{from{transform:translateY(-100%);opacity:0;}to{transform:none;opacity:1;}}
+
+/* Étiquette fixe à gauche */
+.mbcbe-tag{
+  flex-shrink:0;display:flex;align-items:center;gap:8px;padding:0 16px 0 18px;
+  background:#fff;color:var(--rouge);position:relative;z-index:2;
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;
+  font-size:15px;letter-spacing:.06em;white-space:nowrap;
+}
+.mbcbe-tag::after{
+  content:"";position:absolute;right:-14px;top:0;bottom:0;width:14px;
+  background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.mbcbe-point{width:8px;height:8px;border-radius:50%;background:var(--rouge);animation:mbcbe-pulse 1.6s infinite;}
+@keyframes mbcbe-pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+/* Rail défilant */
+.mbcbe-rail{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);
+}
+.mbcbe-piste{display:flex;align-items:center;width:max-content;animation:mbcbe-defile var(--duree,60s) linear infinite;will-change:transform;}
+.mbcbe-piste > div{display:flex;align-items:center;flex-shrink:0;flex-wrap:nowrap;}
+.mbcbe:hover .mbcbe-piste,.mbcbe:focus-within .mbcbe-piste{animation-play-state:paused;}
+@keyframes mbcbe-defile{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+.mbcbe-item{
+  display:inline-flex;align-items:center;gap:9px;padding:0 26px;white-space:nowrap;
+  font-size:15px;line-height:1;color:#fff;text-decoration:none;
+}
+a.mbcbe-item:hover .mbcbe-eq{text-decoration:underline;text-underline-offset:3px;}
+.mbcbe-item + .mbcbe-item{border-left:1px solid rgba(255,255,255,.28);}
+.mbcbe-eq{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:17px;letter-spacing:.03em;}
+.mbcbe-pos{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:15px;
+  background:#fff;color:var(--rouge);border-radius:100px;padding:3px 9px;
+}
+.mbcbe-pos small{font-weight:700;font-size:12px;opacity:.7;}
+.mbcbe-res{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:13px;
+  border-radius:4px;padding:3px 6px;background:rgba(255,255,255,.2);
+}
+.mbcbe-res--V{background:#fff;color:#1D7A55;}
+.mbcbe-doux{color:rgba(255,255,255,.82);}
+.mbcbe-score{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:17px;}
+
+@media (max-width:640px){
+  .mbcbe{height:42px;}
+  .mbcbe-tag{font-size:13px;padding:0 12px 0 12px;}
+  .mbcbe-tag-long{display:none;}
+  .mbcbe-item{font-size:14px;padding:0 18px;}
+}
+
+/* Animation réduite : plus de défilement, le visiteur fait glisser lui-même. */
+@media (prefers-reduced-motion:reduce){
+  .mbcbe{animation:none;}
+  .mbcbe-point{animation:none;}
+  .mbcbe-piste{animation:none;}
+  .mbcbe-rail{overflow-x:auto;-webkit-mask-image:none;mask-image:none;}
+  .mbcbe-piste .mbcbe-copie{display:none;}
+}

@@ -15,6 +15,10 @@
  * Appels :
  *   /api/resultats             -> résultats du dernier week-end
  *   /api/resultats?debug=1     -> ajoute le détail par équipe
+ *
+ * La réponse contient aussi "equipes" : pour chaque championnat, le
+ * classement, le bilan, le dernier score et le prochain match. C'est ce
+ * qu'affiche le bandeau défilant de l'accueil (assets/bandeau-equipes.*).
  * ---------------------------------------------------------------
  */
 
@@ -137,6 +141,35 @@ export default async function handler(req, res) {
 
     const victoires = weekend.filter((m) => m.resultat === "V");
 
+    /* Résumé par équipe, pour le bandeau défilant de l'accueil :
+       classement, bilan, dernier score et prochain match. Uniquement
+       les championnats : une coupe n'a pas de classement à montrer. */
+    const court = (m) => m ? {
+      adversaire: m.adversaire, domicile: m.domicile,
+      date: m.date ? { jour: m.date.jour, num: m.date.num, mois: m.date.mois, heure: m.date.heure, timestamp: m.date.timestamp } : null,
+      score: m.score ? m.score.texte : null, resultat: m.resultat || null,
+    } : null;
+    const parEquipeResume = [];
+    const dejaEquipe = new Set();
+    for (const { eq, d } of resultats) {
+      if (!d || eq.competitionType === "coupe" || dejaEquipe.has(eq.libelle)) continue;
+      dejaEquipe.add(eq.libelle);
+      const cal = Array.isArray(d.calendrier) ? d.calendrier : [];
+      const dernier = cal.filter((m) => m.joue).slice(-1)[0] || null;
+      const prochain = cal.find((m) => !m.joue && m.date?.timestamp > maintenant) || null;
+      const r = d.resume || {};
+      parEquipeResume.push({
+        equipe: eq.libelle,
+        categorie: eq.categorie || null,
+        position: r.position ?? null,
+        equipesDansLaPoule: r.equipesDansLaPoule ?? null,
+        bilan: r.bilan || null,
+        serie: r.serie || null,
+        dernier: court(dernier),
+        prochain: court(prochain),
+      });
+    }
+
     const data = {
       saison: club.saison || null,
       equipesEngagees: equipes.length,
@@ -146,6 +179,7 @@ export default async function handler(req, res) {
       defaites: weekend.filter((m) => m.resultat === "D").length,
       enAttente: weekend.filter((m) => m.enAttenteFeuille).length,
       resultats: weekend,
+      equipes: parEquipeResume,
       majLe: new Date().toISOString(),
     };
     if (debug) data._parEquipe = parEquipe;
