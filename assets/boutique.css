@@ -1,87 +1,58 @@
 /* ============================================================
    MBC - PAGE BOUTIQUE DU CLUB
    ------------------------------------------------------------
-   Mêmes couleurs et polices que les pages équipe. Tout est
-   préfixé .mbc- et enfermé dans .mbc-root : aucun conflit avec
-   le thème WordPress / Elementor.
+   Reprend la feuille des pages équipe (couleurs, polices,
+   bandeau, titres de section, cartes, boutons) pour que la
+   boutique ait exactement le même style que le reste du site.
+   Ce fichier n'ajoute que ce qui est propre aux produits.
+   L'@import doit rester la première règle du fichier.
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;900&family=Barlow:wght@400;500;600;700&display=swap');
+@import url('equipe-page.css');
 
-.mbc-root{
-  --rouge:#BA2A2F;
-  --rouge-fonce:#8E1F23;
-  --rouge-clair:#FDF2F2;
-  --encre:#17181A;
-  --gris:#6B6F76;
-  --gris-clair:#E8E9EB;
-  --fond:#FFFFFF;
-  --fond-alt:#F6F7F8;
-  --rayon:10px;
-  --max:1180px;
-
-  font-family:'Barlow',system-ui,sans-serif;
-  color:var(--encre);
-  line-height:1.5;
-  -webkit-font-smoothing:antialiased;
-}
-.mbc-root *{box-sizing:border-box;}
-.mbc-root img{max-width:100%;display:block;}
-.mbc-root a{color:inherit;text-decoration:none;}
-.mbc-root p,.mbc-root h2,.mbc-root h3{margin:0;}
 .mbc-root [hidden]{display:none !important;}
-.mbc-wrap{max-width:var(--max);margin:0 auto;padding:0 20px;}
-
-/* ---------- EN-TÊTE ---------- */
-.mbc-bq-entete{background:var(--rouge);color:#fff;padding:34px 0 30px;}
-.mbc-bq-entete h2{
-  font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;
-  font-size:clamp(30px,5vw,46px);line-height:.95;letter-spacing:.01em;
-}
-.mbc-bq-entete p{color:#F7C1C1;font-size:16px;margin-top:8px;max-width:640px;}
 
 /* ---------- FILTRES ---------- */
-.mbc-bq-filtres{display:flex;gap:8px;flex-wrap:wrap;padding:22px 0 6px;}
+.mbc-bq-filtres{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 20px;}
 .mbc-bq-filtre{
-  font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;
-  font-size:14px;letter-spacing:.06em;padding:7px 15px;border-radius:100px;cursor:pointer;
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;
+  font-size:14px;letter-spacing:.08em;padding:8px 16px;border-radius:100px;cursor:pointer;
   background:#fff;color:var(--encre);border:2px solid var(--gris-clair);transition:all .15s;
 }
 .mbc-bq-filtre:hover{border-color:var(--rouge);color:var(--rouge);}
 .mbc-bq-filtre[aria-pressed="true"]{background:var(--rouge);border-color:var(--rouge);color:#fff;}
+.mbc-bq-filtre:focus-visible{outline:3px solid var(--rouge-clair);outline-offset:2px;}
 
-/* ---------- GRILLE ---------- */
-.mbc-bq-grille{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
-  gap:18px;padding:18px 0 10px;
-}
+/* ---------- GRILLE PRODUITS (cartes façon "effectif") ---------- */
+.mbc-bq-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;}
 .mbc-bq-carte{
-  display:flex;flex-direction:column;background:#fff;
-  border:1px solid var(--gris-clair);border-radius:var(--rayon);overflow:hidden;
-  transition:transform .18s,box-shadow .18s,border-color .18s;
+  display:flex;flex-direction:column;text-align:center;
+  background:linear-gradient(165deg,#FFFFFF 0%,#F2F3F5 100%);
+  border:1px solid var(--gris-clair);border-radius:12px;overflow:hidden;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
 }
-.mbc-bq-carte:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(23,24,26,.09);border-color:#d5d7da;}
-.mbc-bq-visuel{position:relative;aspect-ratio:1/1;background:var(--fond-alt);display:flex;align-items:center;justify-content:center;}
-.mbc-bq-visuel img{width:100%;height:100%;object-fit:contain;}
-.mbc-bq-corps{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1;}
-.mbc-bq-fam{font-size:11.5px;color:var(--gris);text-transform:uppercase;letter-spacing:.08em;font-weight:600;}
+.mbc-bq-carte:hover{
+  transform:translateY(-4px);border-color:var(--rouge);
+  box-shadow:0 10px 26px rgba(186,42,47,.14);
+}
+.mbc-bq-visuel{position:relative;display:block;aspect-ratio:1/1;padding:10px;}
+/* Le thème WordPress impose un height:auto sur les images. */
+.mbc-root .mbc-bq-visuel img{width:100%!important;height:100%!important;object-fit:contain;}
+.mbc-bq-corps{padding:4px 14px 16px;display:flex;flex-direction:column;align-items:center;gap:7px;flex:1;}
 .mbc-bq-nom{
   font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:21px;
-  line-height:1.1;text-transform:uppercase;letter-spacing:.01em;
+  text-transform:uppercase;line-height:1.05;letter-spacing:.02em;
 }
-.mbc-bq-corps .mbc-bq-prix{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--rouge);margin-top:auto;}
-.mbc-bq-prix small{font-family:'Barlow',sans-serif;font-weight:500;font-size:13px;color:var(--gris);margin-right:4px;}
-.mbc-bq-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;
-  font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;
-  font-size:15px;letter-spacing:.06em;padding:10px 16px;border-radius:100px;
-  background:var(--rouge);color:#fff !important;transition:background .15s;
-}
-.mbc-bq-btn:hover,.mbc-bq-carte:hover .mbc-bq-btn{background:var(--rouge-fonce);}
 .mbc-bq-nom a:hover{color:var(--rouge);}
+.mbc-bq-fam{
+  display:inline-block;padding:4px 12px;border-radius:100px;
+  background:var(--rouge-clair);color:var(--rouge);
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+}
 
 /* Pastilles de couleur : chacune ouvre la fiche avec ce coloris choisi. */
-.mbc-bq-couleurs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;}
+.mbc-bq-couleurs{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;}
 .mbc-bq-pastille{
   width:20px;height:20px;border-radius:50%;flex:none;
   border:1px solid rgba(23,24,26,.25);box-shadow:inset 0 0 0 2px #fff;transition:transform .12s;
@@ -90,41 +61,46 @@
 .mbc-bq-nbcoul{font-size:12.5px;color:var(--gris);margin-left:2px;}
 .mbc-bq-tailles{font-size:13px;color:var(--gris);}
 
+.mbc-bq-corps .mbc-bq-prix{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:26px;line-height:1;
+  color:var(--encre);margin-top:auto;padding-top:4px;
+}
+.mbc-bq-prix small{font-family:'Barlow',sans-serif;font-weight:500;font-size:13px;color:var(--gris);margin-right:4px;}
+
+/* Même bouton que les pages équipe, en pleine largeur de carte. */
+.mbc-bq-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;align-self:stretch;margin-top:4px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;
+  font-size:15px;letter-spacing:.06em;padding:11px 16px;border-radius:100px;
+  background:var(--rouge);color:#fff !important;transition:background .15s;
+}
+.mbc-bq-btn:hover,.mbc-bq-carte:hover .mbc-bq-btn{background:var(--rouge-fonce);}
+.mbc-bq-btn svg{width:14px;height:14px;fill:currentColor;}
+.mbc-bq-indispo{opacity:.55;}
+.mbc-bq-indispo .mbc-bq-btn{background:var(--gris);}
+
 /* Badge flocage, posé sur le visuel. */
 .mbc-bq-flocage{
   position:absolute;left:10px;top:10px;
   background:var(--encre);color:#fff;border-radius:100px;padding:4px 10px;
   font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;
-  font-size:12.5px;letter-spacing:.05em;
+  font-size:12px;letter-spacing:.06em;
 }
-.mbc-bq-btn svg{width:14px;height:14px;fill:currentColor;}
-.mbc-bq-indispo{opacity:.55;}
-.mbc-bq-indispo .mbc-bq-btn{background:var(--gris);}
 
-/* ---------- PIED ---------- */
-.mbc-bq-pied{
-  margin:18px 0 40px;padding:18px 20px;background:var(--fond-alt);border-radius:var(--rayon);
-  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  font-size:14.5px;color:var(--gris);
-}
-.mbc-bq-pied strong{color:var(--encre);}
-.mbc-bq-lien{
-  font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;
-  font-size:15px;letter-spacing:.06em;padding:9px 18px;border-radius:100px;
-  border:2px solid var(--rouge);color:var(--rouge) !important;white-space:nowrap;
-}
-.mbc-bq-lien:hover{background:var(--rouge);color:#fff !important;}
+.mbc-bq-cta{margin-top:20px;}
+.mbc-bq-cta .mbc-btn{color:#fff !important;}
 
 /* ---------- ATTENTE ---------- */
-.mbc-bq-attente{padding:40px 0;text-align:center;color:var(--gris);}
-.mbc-bq-squelette{aspect-ratio:3/4;border-radius:var(--rayon);background:linear-gradient(90deg,#f1f2f3 25%,#e8e9eb 50%,#f1f2f3 75%);background-size:200% 100%;animation:mbc-bq-luit 1.3s infinite;}
+.mbc-bq-squelette{aspect-ratio:3/4;border-radius:12px;background:linear-gradient(90deg,#f1f2f3 25%,#e8e9eb 50%,#f1f2f3 75%);background-size:200% 100%;animation:mbc-bq-luit 1.3s infinite;}
 @keyframes mbc-bq-luit{to{background-position:-200% 0;}}
 
 @media (max-width:520px){
-  .mbc-bq-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
-  .mbc-bq-filtres{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:18px 20px 6px;scrollbar-width:none;}
+  .mbc-bq-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .mbc-bq-filtres{flex-wrap:nowrap;overflow-x:auto;margin:-4px -20px 18px;padding:0 20px 2px;scrollbar-width:none;}
   .mbc-bq-filtre{flex:none;}
   .mbc-bq-nom{font-size:18px;}
-  .mbc-bq-corps{padding:12px;}
+  .mbc-bq-corps{padding:2px 10px 12px;}
+  .mbc-bq-corps .mbc-bq-prix{font-size:22px;}
   .mbc-bq-btn{font-size:13.5px;padding:9px 10px;}
+  .mbc-bq-flocage{font-size:10.5px;left:6px;top:6px;padding:3px 8px;}
 }
