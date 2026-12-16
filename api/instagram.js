@@ -270,11 +270,13 @@ function transformer(compte, medias) {
    Handler
    --------------------------------------------------------------- */
 import imageInstagram from "./_instagram-image.js";
+import boutique from "./_boutique.js";
 
 export default async function handler(req, res) {
   /* Vercel (offre gratuite) limite le site à 12 fonctions : cette route
      est servie ici, via une réécriture déclarée dans vercel.json. */
   if (req.query?._route === "image") return imageInstagram(req, res);
+  if (req.query?._route === "boutique") return boutique(req, res);
 
   res.setHeader("Access-Control-Allow-Origin", "*");
 
