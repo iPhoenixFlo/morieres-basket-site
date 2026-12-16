@@ -38,14 +38,14 @@
   font-family:'Barlow Condensed',sans-serif;font-weight:900;
   font-size:12px;letter-spacing:.12em;text-transform:uppercase;
 }
-.mbcbq-t{
+.mbcbq .mbcbq-t{
   font-family:'Barlow Condensed',sans-serif;font-weight:900;
   text-transform:uppercase;letter-spacing:.01em;line-height:.98;
   font-size:clamp(32px,4.6vw,50px);margin:0;color:var(--encre);
 }
 .mbcbq-t span{color:var(--rouge);}
-.mbcbq-p{margin:15px 0 0;font-size:16px;line-height:1.6;color:#3A3D42;max-width:50ch;}
-.mbcbq-points{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none;}
+.mbcbq .mbcbq-p{margin:15px 0 0;font-size:16px;line-height:1.6;color:#3A3D42;max-width:50ch;}
+.mbcbq .mbcbq-points{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none;}
 .mbcbq-points li{
   display:inline-flex;align-items:center;gap:7px;
   padding:7px 14px;border-radius:100px;
