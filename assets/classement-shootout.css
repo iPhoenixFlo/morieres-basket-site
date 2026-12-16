@@ -1,0 +1,98 @@
+/* ============================================================
+   MBC - CLASSEMENT DU MBC SHOOTOUT
+   ------------------------------------------------------------
+   Carte blanche autonome : records, défi du jour et catégories,
+   lus en direct dans la base du jeu. Sélecteurs préfixés .mbcsh-,
+   le bloc ne peut casser aucune autre section de la page.
+   ============================================================ */
+
+.mbcsh{
+  --rouge:#BA2A2F;
+  --rouge-clair:#FDF2F2;
+  --encre:#17181A;
+  --gris:#6B6F76;
+  --trait:#ECEDEF;
+  font-family:'Barlow',system-ui,sans-serif;
+  color:var(--encre);
+  background:#fff;
+  border-radius:18px;
+  box-shadow:0 1px 2px rgba(23,24,26,.06),0 12px 40px rgba(23,24,26,.08);
+  padding:22px 22px 16px;
+  line-height:1.4;
+}
+.mbcsh *{box-sizing:border-box;}
+
+.mbcsh-tete{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+.mbcsh .mbcsh-t{
+  margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  text-transform:uppercase;font-size:24px;line-height:1;letter-spacing:.01em;color:var(--encre);
+}
+.mbcsh-direct{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--gris);}
+.mbcsh-direct::before{
+  content:"";width:7px;height:7px;border-radius:50%;background:#1D7A55;
+  box-shadow:0 0 0 3px rgba(29,122,85,.15);
+}
+
+/* Onglets */
+.mbcsh-onglets{display:flex;gap:4px;background:#F3F4F5;border-radius:100px;padding:4px;margin-bottom:8px;}
+.mbcsh .mbcsh-onglet{
+  flex:1;border:0;background:transparent;cursor:pointer;border-radius:100px;
+  min-height:38px;padding:6px 10px;margin:0;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;
+  letter-spacing:.03em;text-transform:uppercase;color:var(--gris);
+  transition:background .15s,color .15s;
+}
+.mbcsh .mbcsh-onglet:hover{color:var(--encre);background:transparent;}
+.mbcsh .mbcsh-onglet[aria-selected="true"]{background:#fff;color:var(--rouge);box-shadow:0 1px 3px rgba(23,24,26,.12);}
+.mbcsh .mbcsh-onglet:focus-visible{outline:2px solid var(--rouge);outline-offset:2px;}
+
+/* Lignes */
+.mbcsh-liste{list-style:none;margin:0;padding:0;min-height:200px;}
+.mbcsh-ligne{
+  display:flex;align-items:center;gap:12px;
+  padding:9px 4px;border-bottom:1px solid var(--trait);
+}
+.mbcsh-ligne:last-child{border-bottom:0;}
+.mbcsh-rang{
+  width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:16px;
+  color:var(--gris);background:#F3F4F5;
+}
+.mbcsh-ligne--1 .mbcsh-rang{background:#F2C94C;color:#4A3A0B;}
+.mbcsh-ligne--2 .mbcsh-rang{background:#D9DCE0;color:#3A3D42;}
+.mbcsh-ligne--3 .mbcsh-rang{background:#E3A97A;color:#4A2A10;}
+.mbcsh-nom{flex:1;min-width:0;font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mbcsh-detail{display:block;font-weight:400;font-size:13px;color:var(--gris);overflow:hidden;text-overflow:ellipsis;}
+.mbcsh-cat{
+  flex-shrink:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12.5px;
+  letter-spacing:.04em;text-transform:uppercase;color:var(--rouge);
+  background:var(--rouge-clair);border-radius:100px;padding:3px 9px;
+}
+.mbcsh-score{
+  flex-shrink:0;min-width:44px;text-align:right;
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:24px;line-height:1;
+}
+.mbcsh-score small{font-size:12px;font-weight:700;color:var(--gris);margin-left:2px;}
+
+/* Chargement, vide, erreur */
+.mbcsh-vide{padding:34px 10px;text-align:center;color:var(--gris);font-size:15px;}
+.mbcsh-vide strong{display:block;color:var(--encre);font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:19px;margin-bottom:4px;}
+.mbcsh-squelette{height:48px;border-bottom:1px solid var(--trait);position:relative;overflow:hidden;}
+.mbcsh-squelette::after{
+  content:"";position:absolute;left:4px;right:40%;top:14px;height:18px;border-radius:6px;
+  background:linear-gradient(90deg,#F3F4F5 0%,#E8E9EB 50%,#F3F4F5 100%);background-size:200% 100%;
+  animation:mbcsh-luit 1.2s linear infinite;
+}
+@keyframes mbcsh-luit{from{background-position:100% 0;}to{background-position:-100% 0;}}
+
+.mbcsh-pied{margin-top:10px;font-size:13px;color:var(--gris);text-align:center;}
+
+@media (max-width:480px){
+  .mbcsh{padding:18px 14px 12px;border-radius:14px;}
+  .mbcsh .mbcsh-onglet{font-size:13.5px;padding:6px 4px;}
+  .mbcsh-cat{display:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  .mbcsh-squelette::after{animation:none;}
+}
