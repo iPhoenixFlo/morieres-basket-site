@@ -1,0 +1,120 @@
+/* ============================================================
+   MBC - BANDEAU "BOUTIQUE DU CLUB" DE LA PAGE D'ACCUEIL
+   ------------------------------------------------------------
+   Même construction que le bloc "Le jeu du club" (bloc-jeu.css),
+   en version claire pour ne pas faire doublon avec lui.
+   Sélecteurs préfixés .mbcbq- : le bloc ne peut casser aucune
+   autre section de l'accueil.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600&display=swap');
+
+.mbcbq{
+  --rouge:#BA2A2F;
+  --rouge-fonce:#8E1F23;
+  --encre:#17181A;
+  --gris:#6B6F76;
+  font-family:'Barlow',system-ui,sans-serif;
+  background:#F6F7F8;
+  color:var(--encre);
+  position:relative;
+  overflow:hidden;
+}
+.mbcbq *{box-sizing:border-box;}
+/* Trame de terrain : ligne médiane discrète, comme le bloc du jeu. */
+.mbcbq::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg, transparent 0 49.8%, rgba(23,24,26,.06) 49.8% 50.2%, transparent 50.2%);
+}
+.mbcbq-wrap{
+  max-width:1180px;margin:0 auto;padding:52px 20px;
+  position:relative;z-index:2;
+  display:flex;align-items:center;gap:30px;flex-wrap:wrap;
+}
+.mbcbq-txt{flex:1 1 360px;min-width:0;}
+.mbcbq-sur{
+  display:inline-block;margin-bottom:10px;padding:5px 14px;border-radius:100px;
+  background:var(--encre);color:#fff;
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+}
+.mbcbq-t{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  text-transform:uppercase;letter-spacing:.01em;line-height:.98;
+  font-size:clamp(32px,4.6vw,50px);margin:0;color:var(--encre);
+}
+.mbcbq-t span{color:var(--rouge);}
+.mbcbq-p{margin:15px 0 0;font-size:16px;line-height:1.6;color:#3A3D42;max-width:50ch;}
+.mbcbq-points{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none;}
+.mbcbq-points li{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 14px;border-radius:100px;
+  background:#fff;border:1px solid #E1E3E6;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;
+}
+.mbcbq-points svg{width:15px;height:15px;fill:var(--rouge);flex-shrink:0;}
+.mbcbq-boutons{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;align-items:center;}
+.mbcbq-btn{
+  display:inline-flex;align-items:center;gap:11px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  text-transform:uppercase;font-size:20px;letter-spacing:.06em;
+  padding:16px 32px;border-radius:100px;text-decoration:none;
+  background:var(--rouge);color:#fff!important;
+  box-shadow:0 10px 28px rgba(186,42,47,.32);
+  transition:transform .15s,background .15s,box-shadow .15s;
+}
+.mbcbq-btn:hover,.mbcbq-btn:focus-visible{
+  transform:translateY(-3px);background:var(--rouge-fonce);
+  box-shadow:0 14px 34px rgba(186,42,47,.45);
+}
+.mbcbq-btn:focus-visible{outline:3px solid var(--encre);outline-offset:3px;}
+.mbcbq-btn svg{width:20px;height:20px;fill:currentColor;flex-shrink:0;}
+.mbcbq-note{font-size:13.5px;color:var(--gris);}
+
+/* Les produits, en éventail sur le rond rouge. */
+.mbcbq-vitrine{
+  flex:1 1 380px;min-width:0;position:relative;height:300px;
+  display:flex;align-items:center;justify-content:center;text-decoration:none;
+}
+/* Le rond central rouge, qui porte les produits. */
+.mbcbq-vitrine::before{
+  content:"";position:absolute;left:50%;top:50%;width:340px;height:340px;
+  transform:translate(-50%,-50%);border-radius:50%;background:var(--rouge);
+  box-shadow:0 0 0 14px rgba(186,42,47,.12);
+}
+.mbcbq-prod{
+  position:absolute;width:190px;height:190px;border-radius:18px;
+  background:#fff;box-shadow:0 14px 34px rgba(23,24,26,.22);padding:12px;
+  transition:transform .25s;
+}
+/* Le thème WordPress impose un height:auto sur les images. */
+.mbcbq-prod img{width:100%!important;height:100%!important;max-width:none!important;object-fit:contain;display:block;}
+.mbcbq-prod:nth-child(1){transform:translateX(-120px) rotate(-9deg);}
+.mbcbq-prod:nth-child(2){transform:translateY(-10px);z-index:2;width:210px;height:210px;}
+.mbcbq-prod:nth-child(3){transform:translateX(120px) rotate(9deg);}
+.mbcbq-vitrine:hover .mbcbq-prod:nth-child(1){transform:translateX(-140px) rotate(-12deg);}
+.mbcbq-vitrine:hover .mbcbq-prod:nth-child(2){transform:translateY(-18px) scale(1.03);}
+.mbcbq-vitrine:hover .mbcbq-prod:nth-child(3){transform:translateX(140px) rotate(12deg);}
+.mbcbq-prod:nth-child(1) .mbcbq-prix{right:auto;left:-8px;}
+.mbcbq-prix{
+  position:absolute;right:-8px;top:-10px;
+  background:var(--encre);color:#fff;border-radius:100px;padding:4px 11px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:15px;letter-spacing:.03em;
+}
+
+@media (max-width:760px){
+  .mbcbq::before{display:none;}
+  .mbcbq-wrap{padding:34px 20px 40px;gap:14px;}
+  .mbcbq-t{font-size:clamp(30px,8vw,38px);}
+  .mbcbq-btn{font-size:18px;padding:15px 26px;width:100%;justify-content:center;}
+  .mbcbq-vitrine{order:2;flex-basis:100%;height:230px;margin-top:10px;}
+  .mbcbq-vitrine::before{width:230px;height:230px;box-shadow:0 0 0 10px rgba(186,42,47,.12);}
+  .mbcbq-prod{width:130px;height:130px;padding:8px;border-radius:14px;}
+  .mbcbq-prod:nth-child(2){width:150px;height:150px;}
+  .mbcbq-prod:nth-child(1){transform:translateX(-90px) rotate(-9deg);}
+  .mbcbq-prod:nth-child(3){transform:translateX(90px) rotate(9deg);}
+}
+@media (prefers-reduced-motion:reduce){
+  .mbcbq-btn,.mbcbq-prod{transition:none;}
+}
