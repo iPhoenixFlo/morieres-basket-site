@@ -1,0 +1,92 @@
+/* ============================================================
+   MBC - SECTION « NOS REELS » DE L'ACCUEIL
+   ------------------------------------------------------------
+   Vignettes verticales en carrousel, lecture dans une fenêtre
+   au clic. Sélecteurs préfixés .mbcrl-.
+   ============================================================ */
+
+.mbcrl{
+  --rouge:#BA2A2F;
+  --rouge-fonce:#8E1F23;
+  --rouge-clair:#FDF2F2;
+  --encre:#17181A;
+  --gris:#6B6F76;
+  font-family:'Barlow',system-ui,sans-serif;
+  color:var(--encre);
+  padding:clamp(48px,7vw,80px) 0 clamp(40px,6vw,64px);
+}
+.mbcrl *{box-sizing:border-box;}
+.mbcrl-wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
+.mbcrl-tete{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-bottom:28px;}
+.mbcrl .mbcrl-sur{
+  display:inline-block;margin:0 0 12px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--rouge);background:var(--rouge-clair);padding:5px 12px;border-radius:100px;
+}
+.mbcrl .mbcrl-t{
+  margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;
+  letter-spacing:.01em;line-height:1;font-size:clamp(30px,4vw,44px);color:var(--encre);
+}
+.mbcrl-t span{color:var(--rouge);}
+.mbcrl .mbcrl-st{margin:8px 0 0;color:var(--gris);font-size:16px;}
+.mbcrl .mbcrl-btn{
+  display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 18px;border-radius:100px;
+  border:2px solid #E8E9EB;color:var(--encre);text-decoration:none;
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:14px;letter-spacing:.06em;text-transform:uppercase;
+  transition:border-color .15s,color .15s;
+}
+.mbcrl .mbcrl-btn:hover{border-color:var(--rouge);color:var(--rouge);}
+.mbcrl-btn svg{width:16px;height:16px;fill:currentColor;}
+
+/* Rail de vignettes */
+.mbcrl-rail{
+  display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 5 * 16px) / 6);gap:16px;
+  overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 14px;
+}
+.mbcrl-rail::-webkit-scrollbar{display:none;}
+.mbcrl .mbcrl-carte{
+  position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;
+  background:#E8E9EB;border:0;padding:0;margin:0;cursor:pointer;scroll-snap-align:start;font-family:inherit;
+  box-shadow:0 1px 2px rgba(23,24,26,.05),0 10px 28px rgba(23,24,26,.10);
+  transition:transform .2s,box-shadow .2s;
+}
+.mbcrl .mbcrl-carte:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(23,24,26,.16);}
+.mbcrl .mbcrl-carte:focus-visible{outline:3px solid var(--rouge);outline-offset:3px;}
+.mbcrl .mbcrl-carte img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;transition:transform .4s;}
+.mbcrl .mbcrl-carte:hover img{transform:scale(1.04);}
+.mbcrl-carte::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(23,24,26,.72) 0%,rgba(23,24,26,0) 45%);}
+.mbcrl-lecture{
+  position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.92);
+  display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s;
+}
+.mbcrl-lecture svg{width:22px;height:22px;fill:var(--rouge);margin-left:3px;}
+.mbcrl-carte:hover .mbcrl-lecture{transform:translate(-50%,-50%) scale(1.08);background:#fff;}
+.mbcrl-legende{
+  position:absolute;z-index:2;left:12px;right:12px;bottom:12px;text-align:left;
+  color:#fff;font-size:14px;line-height:1.3;font-weight:600;
+}
+.mbcrl-titre{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.mbcrl-date{display:block;font-weight:500;font-size:12px;opacity:.8;margin-top:3px;}
+
+@media (max-width:1000px){ .mbcrl-rail{grid-auto-columns:calc((100% - 3 * 14px) / 3.4);gap:14px;} }
+@media (max-width:600px){ .mbcrl-rail{grid-auto-columns:calc((100% - 14px) / 2.2);} }
+
+/* Fenêtre de lecture */
+.mbcrl-fond{
+  position:fixed;inset:0;z-index:99999;background:rgba(23,24,26,.82);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  animation:mbcrl-ouvre .2s ease both;
+}
+@keyframes mbcrl-ouvre{from{opacity:0;}to{opacity:1;}}
+.mbcrl-boite{position:relative;width:min(400px,100%);height:min(720px,calc(100vh - 40px));background:#fff;border-radius:16px;overflow:hidden;}
+.mbcrl-boite iframe{width:100%;height:100%;border:0;display:block;}
+.mbcrl-fermer{
+  position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--encre);color:#fff;font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;
+}
+.mbcrl-fermer:focus-visible{outline:3px solid #fff;outline-offset:2px;}
+
+@media (prefers-reduced-motion:reduce){
+  .mbcrl-carte,.mbcrl-carte img,.mbcrl-lecture,.mbcrl-fond{transition:none;animation:none;}
+}

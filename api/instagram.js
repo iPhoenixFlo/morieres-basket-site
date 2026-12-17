@@ -15,6 +15,7 @@
  * Appels :
  *   /api/instagram             -> 6 derniers posts
  *   /api/instagram?n=3         -> 3 derniers posts
+ *   /api/instagram?type=reels&n=6 -> 6 derniers reels (vidéos seulement)
  *   /api/instagram?debug=1     -> ajoute l'état du jeton
  *   /api/instagram?token=1     -> affiche uniquement l'état du jeton
  *
@@ -249,6 +250,7 @@ function transformer(compte, medias) {
       alt: d.titre,
       date: formaterDate(m.timestamp),
       video: m.media_type === "VIDEO",
+      reel: m.media_type === "VIDEO" && /\/reels?\//.test(m.permalink || ""),
       carrousel: m.media_type === "CAROUSEL_ALBUM",
     };
   });
@@ -282,6 +284,9 @@ export default async function handler(req, res) {
 
   const n = Math.min(Math.max(parseInt(req.query?.n, 10) || 6, 1), 25);
   const debug = req.query?.debug === "1";
+  // Les reels sont mélangés aux autres publications : on en lit davantage
+  // puis on ne garde que les vidéos.
+  const reels = req.query?.type === "reels";
   const infoJeton = req.query?.token === "1";
 
   // Mode jeton : sert à récupérer le jeton longue durée pour le
@@ -306,7 +311,7 @@ export default async function handler(req, res) {
     return;
   }
 
-  const cle = `ig:${n}`;
+  const cle = `ig:${reels ? "reels:" : ""}${n}`;
   const enMemoire = memo.get(cle);
   if (enMemoire && Date.now() - enMemoire.t < MEMO_MS && !debug) {
     res.setHeader("Cache-Control", `public, s-maxage=${CACHE_CDN}, stale-while-revalidate=${CACHE_PERIME}`);
@@ -331,11 +336,12 @@ export default async function handler(req, res) {
 
     const medias = await appelGraph("/me/media", {
       fields: "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp",
-      limit: String(n),
+      limit: String(reels ? 25 : n),
       access_token: j.valeur,
     });
 
     const data = transformer(compte, medias?.data);
+    if (reels) data.posts = data.posts.filter((p) => p.video).slice(0, n);
     if (!data.posts.length) throw new Error("Aucune publication renvoyée");
 
     if (debug) {
