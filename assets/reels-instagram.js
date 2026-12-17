@@ -40,13 +40,13 @@
   }
 
   var ouverte = null, retour = null;
-  function fermer() {
+  var fermer = function () {
     if (!ouverte) return;
     ouverte.remove(); ouverte = null;
     document.removeEventListener("keydown", clavier);
     document.documentElement.style.overflow = "";
     if (retour) retour.focus();
-  }
+  };
   function clavier(e) { if (e.key === "Escape") fermer(); }
   function ouvrir(p, bouton) {
     var src = lecteur(p.lien);
@@ -70,11 +70,70 @@
     ouverte.querySelector(".mbcrl-fermer").focus();
   }
 
+  /* Lecteur de stories façon Instagram : barres de progression,
+     5 secondes par photo, toucher à gauche ou à droite pour naviguer.
+     Une story vidéo montre son image et renvoie vers Instagram. */
+  function lireStories(st, compte, bouton) {
+    var i = 0, minuteur = null;
+    retour = bouton;
+    ouverte = document.createElement("div");
+    ouverte.className = "mbcrl-fond";
+    ouverte.setAttribute("role", "dialog");
+    ouverte.setAttribute("aria-modal", "true");
+    ouverte.setAttribute("aria-label", "Stories Instagram du club");
+    ouverte.innerHTML =
+      '<div class="mbcrl-boite mbcrl-story">' +
+        '<div class="mbcrl-barres">' + st.map(function () { return "<span><i></i></span>"; }).join("") + "</div>" +
+        '<button type="button" class="mbcrl-fermer" aria-label="Fermer">&times;</button>' +
+        '<img class="mbcrl-story-img" alt="Story du club">' +
+        '<button type="button" class="mbcrl-zone mbcrl-zone--g" aria-label="Story précédente"></button>' +
+        '<button type="button" class="mbcrl-zone mbcrl-zone--d" aria-label="Story suivante"></button>' +
+        '<a class="mbcrl-story-lien" target="_blank" rel="noopener">Voir sur Instagram</a>' +
+      "</div>";
+    var img = ouverte.querySelector(".mbcrl-story-img");
+    var lien = ouverte.querySelector(".mbcrl-story-lien");
+    var barres = ouverte.querySelectorAll(".mbcrl-barres i");
+    function montrer(n) {
+      clearTimeout(minuteur);
+      if (n >= st.length) { fermer(); return; }
+      i = Math.max(n, 0);
+      for (var k = 0; k < barres.length; k++) {
+        barres[k].style.transition = "none";
+        barres[k].style.width = k < i ? "100%" : "0%";
+      }
+      img.src = BASE + st[i].image;
+      lien.href = st[i].lien || compte;
+      lien.textContent = st[i].video ? "Voir la vidéo sur Instagram" : "Voir sur Instagram";
+      var b = barres[i];
+      void b.offsetWidth;
+      b.style.transition = "width 5s linear";
+      b.style.width = "100%";
+      minuteur = setTimeout(function () { montrer(i + 1); }, 5000);
+    }
+    var fermerAvant = fermer;
+    fermer = function () { clearTimeout(minuteur); fermer = fermerAvant; fermerAvant(); };
+    ouverte.addEventListener("click", function (e) { if (e.target === ouverte) fermer(); });
+    ouverte.querySelector(".mbcrl-fermer").addEventListener("click", function () { fermer(); });
+    ouverte.querySelector(".mbcrl-zone--g").addEventListener("click", function () { montrer(i - 1); });
+    ouverte.querySelector(".mbcrl-zone--d").addEventListener("click", function () { montrer(i + 1); });
+    document.addEventListener("keydown", clavier);
+    document.documentElement.style.overflow = "hidden";
+    document.body.appendChild(ouverte);
+    ouverte.querySelector(".mbcrl-fermer").focus();
+    montrer(0);
+  }
+
   function monter(racine) {
     var max = Math.min(Math.max(parseInt(racine.getAttribute("data-max"), 10) || 6, 3), 10);
+    var stories = fetch(BASE + "/api/instagram?type=stories")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { return d && Array.isArray(d.stories) ? d.stories : []; })
+      .catch(function () { return []; });
     fetch(BASE + "/api/instagram?type=reels&n=" + max)
       .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-      .then(function (d) {
+      .then(function (d) { return stories.then(function (st) { return [d, st]; }); })
+      .then(function (paire) {
+        var d = paire[0], st = paire[1];
         var posts = (d && d.posts || []).filter(function (p) { return p.video && p.image && p.lien; });
         if (!posts.length) return;
         var compte = d.compte && d.compte.lien ? d.compte.lien : "https://www.instagram.com/";
@@ -87,7 +146,14 @@
               '<h2 class="mbcrl-t">Nos <span>reels</span></h2>' +
               '<p class="mbcrl-st">Les matchs, les stages et la vie du club, en quelques secondes</p>' +
             "</div>" +
-            '<a class="mbcrl-btn" href="' + txt(compte) + '" target="_blank" rel="noopener">' + PICTO_IG + "Suivre " + txt(pseudo) + "</a></div>" +
+            '<div class="mbcrl-actions">' +
+              (st.length
+                ? '<button type="button" class="mbcrl-bulle" aria-label="Voir les stories du moment">' +
+                    '<span class="mbcrl-anneau"><img src="' + txt(BASE + st[0].image) + '" alt=""></span>' +
+                    '<span class="mbcrl-bulle-t">En ce moment<br>sur Insta</span></button>'
+                : "") +
+              '<a class="mbcrl-btn" href="' + txt(compte) + '" target="_blank" rel="noopener">' + PICTO_IG + "Suivre " + txt(pseudo) + "</a>" +
+            "</div></div>" +
             '<div class="mbcrl-rail">' +
               posts.map(function (p, i) {
                 return '<button type="button" class="mbcrl-carte" data-i="' + i + '" aria-label="Lire le reel : ' + txt(p.titre || "vidéo du club") + '">' +
@@ -99,6 +165,9 @@
               }).join("") +
             "</div>" +
           "</div></section>";
+
+        var bulle = racine.querySelector(".mbcrl-bulle");
+        if (bulle) bulle.addEventListener("click", function () { lireStories(st, compte, this); });
 
         var cartes = racine.querySelectorAll(".mbcrl-carte");
         for (var i = 0; i < cartes.length; i++) {

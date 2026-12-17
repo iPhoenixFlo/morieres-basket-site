@@ -311,6 +311,49 @@ export default async function handler(req, res) {
     return;
   }
 
+  /* Stories en cours (moins de 24 h). Toujours une réponse 200 : sans
+     story, ou si Meta refuse l'accès, la liste est vide et la bulle de
+     l'accueil ne s'affiche pas. Le champ "erreur" sert au diagnostic. */
+  if (req.query?.type === "stories") {
+    const enCache = memo.get("ig:stories");
+    if (enCache && Date.now() - enCache.t < 5 * 60 * 1000 && !debug) {
+      res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
+      res.status(200).json(enCache.data);
+      return;
+    }
+    let data;
+    try {
+      const j = await getJeton();
+      const compte = await appelGraph("/me", { fields: "id,username", access_token: j.valeur });
+      const brut = await appelGraph(`/${compte.id}/stories`, {
+        fields: "id,media_type,media_url,thumbnail_url,permalink,timestamp",
+        access_token: j.valeur,
+      });
+      const stories = (brut?.data || []).map((m) => {
+        const source = m.media_type === "VIDEO" ? (m.thumbnail_url || null) : m.media_url;
+        return {
+          id: m.id,
+          video: m.media_type === "VIDEO",
+          image: proxyImage(source),
+          lien: m.permalink || (compte.username ? `https://www.instagram.com/stories/${compte.username}/` : null),
+          date: m.timestamp || null,
+        };
+      }).filter((s) => s.image);
+      data = {
+        compte: { pseudo: compte.username || null, lien: compte.username ? `https://www.instagram.com/${compte.username}/` : null },
+        stories,
+        majLe: new Date().toISOString(),
+      };
+      if (debug) data._brut = (brut?.data || []).map((m) => ({ id: m.id, media_type: m.media_type, aImage: !!(m.media_url || m.thumbnail_url) }));
+    } catch (e) {
+      data = { stories: [], erreur: e.message, majLe: new Date().toISOString() };
+    }
+    memo.set("ig:stories", { t: Date.now(), data });
+    res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
+    res.status(200).json(data);
+    return;
+  }
+
   const cle = `ig:${reels ? "reels:" : ""}${n}`;
   const enMemoire = memo.get(cle);
   if (enMemoire && Date.now() - enMemoire.t < MEMO_MS && !debug) {

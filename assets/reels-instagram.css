@@ -38,6 +38,35 @@
 .mbcrl .mbcrl-btn:hover{border-color:var(--rouge);color:var(--rouge);}
 .mbcrl-btn svg{width:16px;height:16px;fill:currentColor;}
 
+/* Bulle « En ce moment sur Insta », seulement si une story est en cours */
+.mbcrl-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.mbcrl .mbcrl-bulle{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:0;margin:0;cursor:pointer;font-family:inherit;color:var(--encre);text-align:left;}
+.mbcrl-anneau{
+  width:62px;height:62px;border-radius:50%;padding:3px;flex-shrink:0;
+  background:conic-gradient(from 0deg,var(--rouge),#F07A3C,#FFC24B,var(--rouge));
+  animation:mbcrl-tourne 4s linear infinite;
+}
+.mbcrl .mbcrl-anneau img{width:100%!important;height:100%!important;max-width:none!important;border-radius:50%;object-fit:cover;border:3px solid #fff;display:block;animation:mbcrl-tourne 4s linear infinite reverse;}
+@keyframes mbcrl-tourne{to{transform:rotate(360deg);}}
+.mbcrl-bulle-t{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:14px;line-height:1.1;letter-spacing:.04em;}
+.mbcrl .mbcrl-bulle:hover .mbcrl-bulle-t{color:var(--rouge);}
+.mbcrl .mbcrl-bulle:focus-visible{outline:3px solid var(--rouge);outline-offset:4px;border-radius:40px;}
+
+/* Lecteur de stories */
+.mbcrl-boite.mbcrl-story{background:#000;}
+.mbcrl-fond .mbcrl-story-img{max-width:none;width:100%;height:100%;object-fit:contain;display:block;}
+.mbcrl-barres{position:absolute;top:10px;left:10px;right:62px;z-index:3;display:flex;gap:4px;}
+.mbcrl-barres span{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden;}
+.mbcrl-barres i{display:block;height:100%;width:0;background:#fff;}
+.mbcrl-zone{position:absolute;top:60px;bottom:70px;width:40%;z-index:2;background:none;border:0;cursor:pointer;}
+.mbcrl-zone--g{left:0;}
+.mbcrl-zone--d{right:0;}
+.mbcrl-story-lien{
+  position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;
+  background:#fff;color:#BA2A2F!important;text-decoration:none;border-radius:100px;padding:10px 18px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:14px;letter-spacing:.06em;text-transform:uppercase;
+}
+
 /* Rail de vignettes */
 .mbcrl-rail{
   display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 5 * 16px) / 6);gap:16px;
@@ -74,6 +103,7 @@
 
 /* Fenêtre de lecture */
 .mbcrl-fond{
+  --rouge:#BA2A2F;--encre:#17181A;font-family:'Barlow',system-ui,sans-serif;
   position:fixed;inset:0;z-index:99999;background:rgba(23,24,26,.82);
   display:flex;align-items:center;justify-content:center;padding:20px;
   animation:mbcrl-ouvre .2s ease both;
@@ -88,5 +118,5 @@
 .mbcrl-fermer:focus-visible{outline:3px solid #fff;outline-offset:2px;}
 
 @media (prefers-reduced-motion:reduce){
-  .mbcrl-carte,.mbcrl-carte img,.mbcrl-lecture,.mbcrl-fond{transition:none;animation:none;}
+  .mbcrl-carte,.mbcrl-carte img,.mbcrl-lecture,.mbcrl-fond,.mbcrl-anneau,.mbcrl .mbcrl-anneau img{transition:none;animation:none;}
 }
