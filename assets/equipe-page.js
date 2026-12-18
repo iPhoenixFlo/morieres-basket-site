@@ -65,7 +65,9 @@
     { motif: /le thor|thor basket/i, court: "Le Thor" },
     { motif: /vedene|vedène/i, court: "Vedène" },
     { motif: /monteux/i, court: "Monteux" },
-    { motif: /pernes|pernoise/i, court: "Pernes" }
+    { motif: /pernes|pernoise/i, court: "Pernes" },
+    { motif: /vitrolles/i, court: "Vitrolles" },
+    { motif: /fos provence|fos.sur.mer/i, court: "Fos Provence" }
   ];
 
   function nomCourt(nom) {
