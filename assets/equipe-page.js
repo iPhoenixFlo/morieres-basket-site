@@ -289,7 +289,7 @@
         '<img src="' + txt(LOGO) + '" alt="Morières Basket Club">' +
         "<div><h1>" + txt(cfg.titre) + "</h1>" +
         '<p class="mbc-entete-comp">' + txt(comp + (poule ? " · " + poule : "")) + "</p></div>" +
-        (d && d.saison ? '<span class="mbc-entete-saison">Saison ' + txt(d.saison) + "</span>" : "") +
+        (d && d.saison ? '<span class="mbc-entete-saison">Saison ' + txt(String(d.saison).replace(/^saison\s+/i, "")) + "</span>" : "") +
       "</div>" +
       '<div class="mbc-entete-bas">' +
         (cfg.coachs ?
