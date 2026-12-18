@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Morières Basket Club : club de basket de Morières-lès-Avignon depuis 1993. Onze équipes de U9 à Séniors. Inscriptions saison 2026-2027 ouvertes.">
+<title>Morières Basket Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MBC HOME - version « aérée » (décembre 2026)
+   Principe : la page est blanche, la couleur vit dans des cartes
+   arrondies posées dessus, plus jamais en bandes pleine largeur.
+   Rouge en accent, noir réservé au texte.
+   Tout est préfixé .mbc- et enfermé dans .mbc-root.
+   ============================================================ */
+
+.mbc-root{
+  --rouge:#BA2A2F;
+  --rouge-fonce:#8E1F23;
+  --rouge-clair:#FDF2F2;
+  --encre:#17181A;
+  --gris:#6B6F76;
+  --gris-clair:#E8E9EB;
+  --trait:#ECEDEF;
+  --fond:#FFFFFF;
+  --fond-alt:#F6F7F8;
+  --vert:#1D7A55;
+  --rayon:16px;
+  --ombre:0 1px 2px rgba(23,24,26,.05),0 10px 32px rgba(23,24,26,.07);
+  --max:1180px;
+
+  font-family:'Barlow',system-ui,sans-serif;
+  color:var(--encre);
+  background:var(--fond);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.mbc-root *{box-sizing:border-box;}
+.mbc-root img{max-width:100%;display:block;}
+.mbc-root a{color:inherit;text-decoration:none;}
+.mbc-root p,.mbc-root h2,.mbc-root h3,.mbc-root h4{margin:0;}
+.mbc-root ul{margin:0;padding:0;list-style:none;}
+.mbc-wrap{max-width:var(--max);margin:0 auto;padding:0 20px;}
+
+/* ---------- TITRES DE SECTION ---------- */
+.mbc-section{padding:clamp(56px,8vw,96px) 0;}
+.mbc-section--alt{background:var(--fond-alt);}
+.mbc-head{margin-bottom:32px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;}
+.mbc-surtitre{
+  display:inline-block;margin-bottom:12px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--rouge);background:var(--rouge-clair);
+  padding:5px 12px;border-radius:100px;
+}
+.mbc-titre{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  text-transform:uppercase;letter-spacing:.01em;line-height:1;
+  font-size:clamp(30px,4vw,44px);
+}
+.mbc-titre span{color:var(--rouge);}
+.mbc-soustitre{color:var(--gris);font-size:16px;margin-top:8px;max-width:56ch;}
+
+/* ---------- BOUTONS ---------- */
+.mbc-btn{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;
+  font-size:16px;letter-spacing:.06em;padding:11px 22px;border-radius:100px;
+  background:var(--rouge);color:#fff;transition:transform .15s,background .15s,border-color .15s,color .15s;
+  border:2px solid transparent;
+}
+.mbc-btn:hover{transform:translateY(-2px);background:var(--rouge-fonce);}
+/* .mbc-root a impose color:inherit : on redonne leur couleur aux boutons */
+.mbc-root .mbc-btn{color:#fff;}
+.mbc-root .mbc-btn--blanc{background:#fff;color:var(--rouge);}
+.mbc-root .mbc-btn--blanc:hover{background:#fff;color:var(--rouge-fonce);}
+.mbc-root .mbc-btn--ligne{background:transparent;color:var(--encre);border-color:var(--gris-clair);}
+.mbc-root .mbc-btn--ligne:hover{background:#fff;border-color:var(--rouge);color:var(--rouge);}
+.mbc-btn svg{width:17px;height:17px;fill:currentColor;}
+.mbc-btn--petit{font-size:14px;padding:8px 18px;min-height:40px;}
+.mbc-btn:focus-visible{outline:3px solid var(--rouge);outline-offset:3px;}
+
+/* ---------- HERO : une carte arrondie, pas un mur ---------- */
+.mbc-hero-zone{padding:16px 16px 0;}
+.mbc-hero{
+  position:relative;max-width:1240px;margin:0 auto;
+  height:clamp(420px,60vh,580px);overflow:hidden;
+  border-radius:24px;background:var(--fond-alt);
+}
+.mbc-slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;display:flex;align-items:flex-end;pointer-events:none;}
+.mbc-slide.on{opacity:1;pointer-events:auto;}
+.mbc-slide img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+/* Voile léger, seulement sous le texte : la photo reste lumineuse */
+.mbc-slide::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(23,24,26,.70) 0%,rgba(23,24,26,.30) 38%,rgba(23,24,26,0) 62%);
+}
+.mbc-slide-in{position:relative;z-index:2;width:100%;padding:0 clamp(22px,4vw,48px) clamp(48px,6vw,60px);}
+.mbc-eyebrow{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;
+  font-size:14px;letter-spacing:.16em;color:#fff;opacity:.9;margin-bottom:8px;
+}
+.mbc-hero h2{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;
+  font-size:clamp(38px,6vw,68px);line-height:.95;color:#fff;margin:0 0 12px;
+  letter-spacing:.01em;max-width:16ch;
+}
+.mbc-hero h2 em{font-style:normal;color:#FFC2C4;}
+.mbc-hero-p{color:rgba(255,255,255,.92);font-size:17px;max-width:50ch;margin-bottom:20px;}
+
+/* Diapositive pleine couleur (partenariat) */
+.mbc-slide--plein{background:var(--rouge);}
+.mbc-slide--plein::after{background:none;}
+.mbc-slide--plein h2 em{color:#FFD9DA;}
+/* Photo du panneau partenaires au gymnase, fondue dans le rouge */
+.mbc-slide .mbc-slide-photo{
+  left:auto;right:0;width:60%;height:100%;object-fit:cover;object-position:50% 45%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%);
+}
+.mbc-slide--plein .mbc-slide-in > *{max-width:min(520px,48%);}
+.mbc-slide .mbc-slide-photo--haut{object-position:50% 0;}
+@media (max-width:760px){
+  .mbc-slide .mbc-slide-photo{width:100%;height:58%;top:0;object-position:50% 50%;
+    -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%);}
+  .mbc-slide--plein .mbc-slide-in > *{max-width:none;}
+  .mbc-slide .mbc-slide-photo--haut{object-position:50% 0;}
+}
+
+/* Diapositive boutique : claire, texte foncé, produits en éventail */
+.mbc-slide--boutique{background:linear-gradient(120deg,#FFFFFF 0%,#F6F7F8 55%,#FDF2F2 100%);}
+.mbc-slide--boutique::after{display:none;}
+.mbc-slide--boutique .mbc-eyebrow{color:var(--rouge);opacity:1;}
+.mbc-slide--boutique h2{color:var(--encre);}
+.mbc-slide--boutique h2 em{color:var(--rouge);}
+.mbc-slide--boutique .mbc-hero-p{color:#3A3D42;}
+.mbc-slide-vitrine{position:absolute;z-index:1;right:6%;top:50%;width:440px;height:440px;transform:translateY(-52%);}
+.mbc-slide-vitrine::before{content:"";position:absolute;inset:40px;border-radius:50%;background:var(--rouge);box-shadow:0 0 0 18px rgba(186,42,47,.10);}
+.mbc-slide .mbc-slide-vitrine img{
+  position:absolute;inset:auto;width:200px;height:200px;object-fit:contain;
+  background:#fff;border-radius:18px;padding:12px;box-shadow:0 16px 40px rgba(23,24,26,.18);
+}
+.mbc-slide .mbc-slide-vitrine img:nth-child(1){left:10px;top:130px;transform:rotate(-9deg);}
+.mbc-slide .mbc-slide-vitrine img:nth-child(2){left:110px;top:95px;width:220px;height:220px;z-index:2;}
+.mbc-slide .mbc-slide-vitrine img:nth-child(3){right:10px;top:130px;transform:rotate(9deg);}
+@media (max-width:900px){
+  .mbc-slide-vitrine{right:50%;top:26%;transform:translate(50%,-50%) scale(.5);}
+}
+
+/* Points du carrousel, lisibles sur photo comme sur fond clair */
+.mbc-dots{
+  position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:5;
+  display:flex;gap:6px;padding:7px 10px;border-radius:100px;background:rgba(23,24,26,.28);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.mbc-dots button{
+  width:22px;height:5px;border:0;padding:0;border-radius:3px;cursor:pointer;
+  background:rgba(255,255,255,.5);transition:background .2s,width .2s;
+}
+.mbc-dots button[aria-current="true"]{background:#fff;width:34px;}
+
+/* ---------- CHIFFRES : une ligne posée sur le blanc ---------- */
+.mbc-chiffres .mbc-wrap{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  padding-top:28px;padding-bottom:8px;
+}
+.mbc-chiffre{text-align:center;padding:6px 10px;}
+.mbc-chiffre + .mbc-chiffre{border-left:1px solid var(--trait);}
+.mbc-chiffre-v{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:clamp(28px,3.6vw,40px);line-height:1;color:var(--rouge);
+}
+.mbc-chiffre-l{font-size:14px;color:var(--gris);margin-top:4px;font-weight:500;}
+@media (max-width:600px){
+  .mbc-chiffres .mbc-wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px;}
+  .mbc-chiffre:nth-child(3){border-left:0;}
+}
+
+/* ---------- BANDEAU LIVE ---------- */
+.mbc-live{display:none;padding-top:20px;}
+.mbc-live.on{display:block;}
+.mbc-live-in{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  background:var(--rouge);color:#fff;border-radius:var(--rayon);padding:12px 16px 12px 20px;
+}
+.mbc-pastille{width:9px;height:9px;border-radius:50%;background:#fff;flex-shrink:0;animation:mbc-pulse 1.5s infinite;}
+@keyframes mbc-pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.75);}}
+.mbc-live-t{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.1em;font-size:15px;}
+.mbc-live-txt{flex:1;font-size:15px;min-width:180px;}
+
+/* ---------- BILLETS ---------- */
+.mbc-billets-zone{position:relative;}
+.mbc-billets{
+  display:flex;gap:18px;overflow-x:auto;padding:8px 4px 22px;margin:0 -4px;
+  scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;
+}
+.mbc-billets::-webkit-scrollbar{display:none;}
+.mbc-billet{
+  position:relative;flex:0 0 auto;width:340px;max-width:86vw;scroll-snap-align:start;
+  background:#fff;border:1px solid var(--trait);border-radius:var(--rayon);
+  overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--ombre);
+  transition:transform .22s,box-shadow .22s;
+}
+.mbc-billet:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(23,24,26,.12);}
+.mbc-billet-haut{display:flex;align-items:stretch;flex:1;}
+.mbc-souche:not(.mbc-souche--tag){
+  width:22px;flex-shrink:0;margin:14px 0 14px 12px;border-radius:2px;
+  background:repeating-linear-gradient(180deg,currentColor 0 5px,transparent 5px 10px,currentColor 10px 13px,transparent 13px 21px);
+  color:rgba(23,24,26,.14);
+}
+.mbc-souche--tag{
+  width:28px;margin:0;background:var(--rouge);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;
+  font-size:12px;letter-spacing:.16em;writing-mode:vertical-rl;transform:rotate(180deg);
+}
+.mbc-billet-date{
+  width:92px;flex-shrink:0;padding:16px 8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-right:1px dashed var(--gris-clair);
+  font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;line-height:1;
+}
+.mbc-billet-jour{font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--gris);}
+.mbc-billet-num{font-size:46px;font-weight:900;letter-spacing:-.02em;margin:1px 0;color:var(--rouge);}
+.mbc-billet-mois{font-size:14px;font-weight:700;letter-spacing:.1em;color:var(--gris);}
+.mbc-billet-h{font-size:24px;font-weight:900;margin-top:9px;letter-spacing:.03em;}
+.mbc-billet-corps{flex:1;min-width:0;padding:18px 18px 14px;display:flex;flex-direction:column;justify-content:center;}
+.mbc-billet-eq{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:21px;line-height:1.12;letter-spacing:.02em;}
+.mbc-billet-salle{font-size:13px;color:var(--gris);margin-top:8px;}
+.mbc-billet-bande{
+  background:var(--fond-alt);color:var(--encre);text-align:center;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;
+  font-size:13px;letter-spacing:.08em;padding:9px 12px;border-top:1px solid var(--trait);
+}
+/* Derby : le seul billet doré de la saison */
+.mbc-billet--or{background:linear-gradient(150deg,#F3E2A6 0%,#E3C766 55%,#D4AE3C 100%);border-color:#D4AE3C;color:#4A3A0B;}
+.mbc-billet--or .mbc-souche:not(.mbc-souche--tag){color:rgba(74,58,11,.3);}
+.mbc-billet--or .mbc-souche--tag{background:#3E3009;color:#FFD966;}
+.mbc-billet--or .mbc-billet-date{border-right-color:rgba(74,58,11,.3);}
+.mbc-billet--or .mbc-billet-num{color:#4A3A0B;}
+.mbc-billet--or .mbc-billet-jour,.mbc-billet--or .mbc-billet-mois,.mbc-billet--or .mbc-billet-salle{color:rgba(74,58,11,.75);}
+.mbc-billet--or .mbc-billet-bande{background:rgba(74,58,11,.12);color:#4A3A0B;border-top-color:rgba(74,58,11,.2);}
+.mbc-billet--coupe .mbc-souche--tag{background:var(--encre);}
+.mbc-billet--coupe .mbc-billet-bande{background:var(--encre);color:#fff;}
+.mbc-billet-logo{width:34px;height:34px;object-fit:contain;margin-top:8px;}
+.mbc-billet-score{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:26px;line-height:1;margin-top:6px;}
+
+.mbc-fleche{
+  position:absolute;top:calc(50% - 10px);transform:translateY(-50%);z-index:4;
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--trait);
+  background:#fff;color:var(--rouge);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(23,24,26,.12);transition:all .2s;
+}
+.mbc-fleche:hover{background:var(--rouge);color:#fff;border-color:var(--rouge);}
+.mbc-fleche[disabled]{opacity:0;pointer-events:none;}
+.mbc-fleche svg{width:20px;height:20px;fill:currentColor;}
+.mbc-fleche--g{left:-20px;}
+.mbc-fleche--d{right:-20px;}
+.mbc-note{margin-top:8px;font-size:14px;color:var(--gris);}
+.mbc-maj{margin-top:10px;font-size:12.5px;color:var(--gris);}
+
+/* ---------- RÉSULTATS ---------- */
+.mbc-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;}
+.mbc-res-c{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:var(--ombre);}
+.mbc-res-eq{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:18px;}
+.mbc-res-adv{font-size:14px;color:var(--gris);}
+.mbc-res-score{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:28px;line-height:1.1;margin-top:4px;}
+.mbc-res-c.win .mbc-res-score{color:var(--vert);}
+/* Bandeau de victoire, ajouté par le script après un succès */
+.mbc-victoire{
+  display:flex;align-items:center;gap:18px;margin-bottom:18px;
+  background:#fff;border-radius:var(--rayon);padding:14px 22px;box-shadow:var(--ombre);
+}
+.mbc-victoire-t{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:24px;color:var(--rouge);line-height:1.1;}
+.mbc-victoire p{font-size:15px;color:var(--gris);margin-top:2px;}
+@media (max-width:640px){ .mbc-victoire{flex-direction:column;text-align:center;} }
+
+/* ---------- BLOC D'ATTENTE (avant les premiers résultats) ---------- */
+.mbc-attente{
+  display:flex;align-items:center;justify-content:center;gap:20px;text-align:left;
+  background:#fff;border:1px dashed var(--gris-clair);border-radius:var(--rayon);padding:24px;
+}
+.mbc-attente-txt{max-width:46ch;}
+.mbc-attente-t{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:20px;color:var(--encre);}
+.mbc-attente p{font-size:15px;color:var(--gris);margin-top:4px;}
+.mbc-section--alt .mbc-attente{border-color:#DADCE0;}
+.mbc-fanion .mbc-attente{background:var(--fond-alt);border-color:var(--gris-clair);}
+
+/* Stickers de la mascotte. Le thème WordPress impose height:auto
+   sur les images : les !important sont indispensables. */
+.mbc-root .mbc-sticker{height:96px!important;max-height:96px!important;width:auto!important;max-width:none!important;flex-shrink:0;object-fit:contain;}
+.mbc-root .mbc-sticker-titre{height:110px!important;max-height:110px!important;width:auto!important;max-width:none!important;flex-shrink:0;object-fit:contain;margin-left:auto;}
+.mbc-root .mbc-sticker-mini{height:44px!important;max-height:44px!important;width:auto!important;max-width:none!important;flex-shrink:0;object-fit:contain;}
+@media (max-width:700px){
+  .mbc-root .mbc-sticker-titre{display:none!important;}
+  .mbc-attente{flex-direction:column;text-align:center;gap:12px;}
+  .mbc-root .mbc-sticker{height:76px!important;max-height:76px!important;}
+}
+
+/* ---------- LE JEU DU CLUB + CLASSEMENT ---------- */
+.mbc-jeu{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:stretch;}
+.mbc-jeu-carte{
+  position:relative;overflow:hidden;border-radius:24px;
+  background:var(--rouge);color:#fff;padding:clamp(28px,4vw,44px);
+  display:flex;flex-direction:column;
+}
+/* Cercle central du terrain, en filigrane */
+.mbc-jeu-carte::before{
+  content:"";position:absolute;width:420px;height:420px;right:-140px;bottom:-160px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.16);box-shadow:0 0 0 70px rgba(255,255,255,.05);pointer-events:none;
+}
+.mbcjeu-txt{position:relative;z-index:2;flex:1;}
+.mbc-jeu-sur{
+  display:inline-block;margin-bottom:12px;padding:5px 12px;border-radius:100px;
+  background:rgba(255,255,255,.16);color:#fff;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+}
+.mbc-jeu-t{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;line-height:.95;font-size:clamp(40px,5vw,60px);}
+.mbc-jeu-t span{color:#FFD9DA;}
+.mbc-jeu-p{margin-top:16px;font-size:17px;line-height:1.6;color:rgba(255,255,255,.92);max-width:44ch;}
+.mbcjeu-points{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;}
+.mbcjeu-points li{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:100px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;
+}
+.mbcjeu-points svg{width:15px;height:15px;fill:#fff;flex-shrink:0;}
+.mbc-jeu-bas{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:28px;flex-wrap:wrap;}
+.mbc-jeu-bas .mbc-btn{font-size:19px;padding:14px 28px;}
+.mbc-jeu-note{display:block;margin-top:10px;font-size:14px;color:rgba(255,255,255,.78);}
+.mbc-root .mbc-jeu-masc{height:150px!important;max-height:150px!important;width:auto!important;max-width:none!important;object-fit:contain;margin:-10px -6px -10px auto;}
+/* Le bloc classement attend un fond, même avant le chargement */
+.mbc-jeu .mbc-classement-shootout{min-height:380px;}
+.mbc-jeu .mbc-classement-shootout > .mbcsh{height:100%;}
+.mbc-classement-attente{
+  height:100%;min-height:380px;border-radius:18px;background:#fff;box-shadow:var(--ombre);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;gap:8px;
+}
+.mbc-classement-attente strong{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:22px;}
+.mbc-classement-attente p{color:var(--gris);font-size:15px;max-width:30ch;}
+@media (max-width:900px){
+  .mbc-jeu{grid-template-columns:minmax(0,1fr);}
+  .mbc-jeu .mbc-classement-shootout,.mbc-classement-attente{min-height:0;}
+}
+@media (max-width:520px){
+  .mbc-jeu-bas .mbc-btn{width:100%;justify-content:center;}
+  .mbc-root .mbc-jeu-masc{display:none!important;}
+}
+
+/* ---------- CARTES D'ACTUALITÉ ---------- */
+.mbc-grille3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+.mbc-carte{
+  border-radius:var(--rayon);overflow:hidden;background:#fff;box-shadow:var(--ombre);
+  display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s;
+}
+.mbc-carte:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(23,24,26,.12);}
+.mbc-carte-img{aspect-ratio:4/3;background:var(--fond-alt);overflow:hidden;}
+.mbc-carte-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.mbc-carte:hover .mbc-carte-img img{transform:scale(1.04);}
+.mbc-carte-corps{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1;}
+.mbc-carte-date{font-size:13px;font-weight:600;color:var(--rouge);}
+.mbc-carte-titre{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:21px;line-height:1.12;text-transform:uppercase;flex:1;}
+.mbc-carte-lien{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--rouge);}
+.mbc-carte-ig .mbc-carte-img{aspect-ratio:1/1;}
+.mbc-carte-src{display:inline-flex;align-items:center;gap:5px;margin-top:auto;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--rouge);}
+.mbc-carte-src svg{width:14px;height:14px;fill:currentColor;}
+.mbc-carte-txt{font-size:14.5px;color:var(--gris);line-height:1.5;}
+
+/* ---------- ÉQUIPE FANION ---------- */
+.mbc-fanion{border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--ombre);}
+.mbc-fanion-head{padding:24px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--trait);}
+.mbc-fanion-logo{width:64px;height:64px;border-radius:16px;background:var(--rouge);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mbc-root .mbc-fanion-logo img{height:44px!important;width:auto!important;}
+.mbc-fanion-head h3{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:30px;line-height:1;}
+.mbc-fanion-head p{color:var(--gris);font-size:15px;margin-top:4px;}
+.mbc-fanion-tag{
+  margin-left:auto;background:var(--rouge-clair);color:var(--rouge);
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;
+  font-size:13px;letter-spacing:.1em;padding:6px 14px;border-radius:100px;
+}
+.mbc-fanion-corps{padding:28px;}
+.mbc-fanions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start;}
+.mbc-fanions .mbc-fanion-head h3{font-size:26px;}
+.mbc-fanions .mbc-stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+.mbc-fanions .mbc-stat-v{font-size:28px;}
+.mbc-fanions .mbc-attente{flex-direction:column;text-align:center;gap:10px;}
+.mbc-fanions .mbc-boutons{margin-top:20px;}
+.mbc-fanions-boutons{justify-content:center;margin-top:28px;}
+.mbc-classement tr.mbc-ellipse td{text-align:center;color:var(--gris);padding:4px;}
+@media (max-width:900px){.mbc-fanions{grid-template-columns:1fr;}}
+.mbc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-bottom:26px;}
+.mbc-stat{background:var(--fond-alt);border-radius:12px;padding:14px 16px;}
+.mbc-stat-l{font-size:13.5px;color:var(--gris);font-weight:500;}
+.mbc-stat-v{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:32px;line-height:1.05;margin-top:2px;}
+.mbc-stat-v small{font-size:15px;color:var(--gris);}
+.mbc-boutons{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;}
+.mbc-classement{width:100%;border-collapse:collapse;font-size:15.5px;}
+.mbc-classement th{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;
+  font-size:13px;letter-spacing:.08em;color:var(--gris);text-align:right;
+  padding:9px 8px;border-bottom:2px solid var(--trait);
+}
+.mbc-classement th:nth-child(1),.mbc-classement th:nth-child(2){text-align:left;}
+.mbc-classement td{padding:12px 8px;text-align:right;border-bottom:1px solid var(--trait);}
+.mbc-classement td:nth-child(1),.mbc-classement td:nth-child(2){text-align:left;}
+.mbc-classement tr.mbc-nous td{background:var(--rouge-clair);color:var(--rouge);font-weight:700;}
+
+/* ---------- PARTENAIRES ---------- */
+.mbc-sponsors{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;}
+.mbc-sponsor{
+  background:#fff;border:1px solid var(--trait);border-radius:14px;height:100px;
+  display:flex;align-items:center;justify-content:center;padding:18px;
+  transition:border-color .18s,transform .18s,box-shadow .18s;
+}
+.mbc-sponsor:hover{border-color:transparent;box-shadow:var(--ombre);transform:translateY(-2px);}
+.mbc-sponsor img{max-height:100%;width:auto;object-fit:contain;filter:grayscale(100%) opacity(.6);transition:filter .25s;}
+.mbc-sponsor:hover img{filter:none;}
+.mbc-centre{text-align:center;margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.mbc-root .mbc-soutien-t{margin:36px 0 14px;font-size:14px;color:var(--gris);text-align:center;}
+.mbc-sponsors--inst{grid-template-columns:repeat(3,minmax(0,200px));justify-content:center;}
+.mbc-sponsors--inst .mbc-sponsor{height:84px;}
+@media (max-width:600px){.mbc-sponsors--inst{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}.mbc-sponsors{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:900px){
+  .mbc-fanion-tag{margin-left:0;}
+  .mbc-fleche--g{left:-6px;}
+  .mbc-fleche--d{right:-6px;}
+}
+@media (max-width:600px){
+  .mbc-hero-zone{padding:10px 10px 0;}
+  .mbc-hero{border-radius:18px;height:clamp(460px,74vh,580px);}
+  .mbc-slide-in{padding-bottom:70px;}
+  .mbc-fanion-head,.mbc-fanion-corps{padding:20px;}
+  .mbc-fleche{display:none;}
+  .mbc-res{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .mbc-res-c{padding:12px 14px;}
+  .mbc-res-score{font-size:24px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .mbc-root *{animation:none!important;transition:none!important;}
+}
+</style>
+</head>
+<body>
+
+<div class="mbc-root">
+
+<!-- ============ BANDEAU DÉFILANT DES ÉQUIPES ============ -->
+<!-- Classement, dernier score et prochain match de chaque équipe.
+     Code dans le dépôt : assets/bandeau-equipes.* -->
+<link rel="stylesheet" href="https://api.morieres-basket.club/assets/bandeau-equipes.css">
+<div class="mbc-bandeau-equipes"></div>
+<script src="https://api.morieres-basket.club/assets/bandeau-equipes.js" defer></script>
+
+<!-- ============ HERO ============ -->
+<div class="mbc-hero-zone">
+<section class="mbc-hero" id="mbcHero" aria-label="Mise en avant">
+
+  <div class="mbc-slide on">
+    <img src="https://morieres-basket.club/wp-content/uploads/2025/04/1000014997-scaled.jpg" alt="Les joueurs du Morières Basket Club" fetchpriority="high">
+    <div class="mbc-slide-in">
+      <p class="mbc-eyebrow">Depuis 1993</p>
+      <h2>Onze équipes, <em>une famille</em></h2>
+      <p class="mbc-hero-p">Du mini-basket aux séniors, plus de 140 licenciés au gymnase Pierre Perdiguier. Jouez avec le cœur, gagnez avec honneur.</p>
+      <a href="https://morieres-basket.club/equipes/" class="mbc-btn mbc-btn--blanc">Découvrir nos équipes
+        <svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5v10z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="mbc-slide mbc-slide--plein">
+    <img class="mbc-slide-photo mbc-slide-photo--haut" src="https://api.morieres-basket.club/assets/img/diapo-seniors.jpg" alt="L'équipe Séniors du Morières Basket Club sous le panier" loading="lazy">
+    <div class="mbc-slide-in">
+      <p class="mbc-eyebrow">Équipe Séniors</p>
+      <h2>Ils montrent <em>le chemin</em></h2>
+      <p class="mbc-hero-p">En pré-régionale cette saison, nos Séniors sont le rêve de tous les petits du club. Venez les pousser à Perdiguier, l'ambiance fait partie du jeu.</p>
+      <a href="https://morieres-basket.club/equipes/seniors/" class="mbc-btn mbc-btn--blanc">Voir l'équipe
+        <svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5v10z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="mbc-slide mbc-slide--boutique">
+    <div class="mbc-slide-vitrine" aria-hidden="true">
+      <img src="https://www.maboutiquedeclub.com/wp-content/uploads/2024/10/050No-300x300.png" alt="" loading="lazy" onerror="this.remove()">
+      <img src="https://www.maboutiquedeclub.com/wp-content/uploads/2024/10/001Ro-300x300.png" alt="" loading="lazy" onerror="this.remove()">
+      <img src="https://www.maboutiquedeclub.com/wp-content/uploads/2024/10/091-300x300.png" alt="" loading="lazy" onerror="this.remove()">
+    </div>
+    <div class="mbc-slide-in">
+      <p class="mbc-eyebrow">Boutique du club</p>
+      <h2>Porte les couleurs <em>du MBC</em></h2>
+      <p class="mbc-hero-p">T-shirts, sweats, vestes et sacs, floqués à ton nom et ton numéro si tu le souhaites.</p>
+      <a href="https://morieres-basket.club/boutique/" class="mbc-btn">Voir la boutique
+        <svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5v10z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="mbc-slide mbc-slide--plein">
+    <img class="mbc-slide-photo" src="https://api.morieres-basket.club/assets/img/diapo-partenaires.jpg" alt="Panneau des partenaires du club au gymnase Pierre Perdiguier" loading="lazy">
+    <div class="mbc-slide-in">
+      <p class="mbc-eyebrow">Partenariat</p>
+      <h2>Votre marque <em>sur le parquet</em></h2>
+      <p class="mbc-hero-p">Maillots, panneaux, réseaux sociaux. Associez votre entreprise à un club qui rassemble tout Morières chaque week-end.</p>
+      <a href="https://morieres-basket.club/devenir-partenaire" class="mbc-btn mbc-btn--blanc">Devenir partenaire
+        <svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5v10z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="mbc-slide">
+    <img src="https://morieres-basket.club/wp-content/uploads/2025/05/WhatsApp-Image-2025-05-27-at-15.01.39.jpeg" alt="Joueurs du Morières Basket Club">
+    <div class="mbc-slide-in">
+      <p class="mbc-eyebrow">Inscriptions ouvertes</p>
+      <h2>Ta place t'attend <em>en rouge et blanc</em></h2>
+      <p class="mbc-hero-p">Les pré-inscriptions 2026-27 sont en ligne. Quelques minutes suffisent, on s'occupe du reste.</p>
+      <a href="https://morieres-basket.club/inscription/" class="mbc-btn mbc-btn--blanc">Je m'inscris
+        <svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5v10z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="mbc-dots" id="mbcDots" role="tablist" aria-label="Choisir une diapositive"></div>
+</section>
+</div>
+
+<!-- ============ CHIFFRES DU CLUB ============ -->
+<div class="mbc-chiffres">
+  <div class="mbc-wrap">
+    <div class="mbc-chiffre"><div class="mbc-chiffre-v">11</div><div class="mbc-chiffre-l">équipes</div></div>
+    <div class="mbc-chiffre"><div class="mbc-chiffre-v">140+</div><div class="mbc-chiffre-l">licenciés</div></div>
+    <div class="mbc-chiffre"><div class="mbc-chiffre-v">1993</div><div class="mbc-chiffre-l">année de création</div></div>
+    <div class="mbc-chiffre"><div class="mbc-chiffre-v">100 %</div><div class="mbc-chiffre-l">rouge et blanc</div></div>
+  </div>
+</div>
+
+<!-- ============ BANDEAU LIVE (n'apparaît que pendant un direct) ============ -->
+<div class="mbc-live" id="mbcLive">
+  <div class="mbc-wrap">
+    <div class="mbc-live-in">
+      <span class="mbc-pastille"></span>
+      <span class="mbc-live-t">En direct</span>
+      <span class="mbc-live-txt" id="mbcLiveTxt">Match en cours sur la chaîne du club</span>
+      <a href="https://morieres-basket.club/videos/" class="mbc-btn mbc-btn--blanc mbc-btn--petit" id="mbcLiveLien">Regarder le match</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ VENEZ LES ENCOURAGER ============ -->
+<section class="mbc-section">
+  <div class="mbc-wrap">
+    <div class="mbc-head">
+      <div>
+        <span class="mbc-surtitre">Saison 2026-27</span>
+        <h2 class="mbc-titre">Venez les encourager <span>à domicile</span></h2>
+        <p class="mbc-soustitre">Nos prochaines réceptions au gymnase P. Perdiguier, mises à jour automatiquement</p>
+      </div>
+      <a href="https://morieres-basket.club/equipes/" class="mbc-btn mbc-btn--ligne mbc-btn--petit">Tout le calendrier</a>
+    </div>
+
+    <div class="mbc-billets-zone">
+      <button class="mbc-fleche mbc-fleche--g" id="mbcBilletsPrev" aria-label="Matchs précédents">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7z"/></svg>
+      </button>
+
+      <div class="mbc-billets" id="mbcBillets">
+        <article class="mbc-billet" style="width:100%;max-width:none">
+          <div class="mbc-billet-corps">
+            <div class="mbc-billet-eq">Les prochains matchs arrivent</div>
+            <div class="mbc-billet-salle">Calendrier lu en direct sur le site de la FFBB, il s'affiche dans un instant.</div>
+          </div>
+        </article>
+      </div>
+
+      <button class="mbc-fleche mbc-fleche--d" id="mbcBilletsNext" aria-label="Matchs suivants">
+        <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7z"/></svg>
+      </button>
+    </div>
+
+    <p class="mbc-note">Toutes les équipes du club, mises à jour automatiquement depuis la FFBB.</p>
+  </div>
+</section>
+
+<!-- ============ RÉSULTATS DU WEEK-END ============ -->
+<section class="mbc-section mbc-section--alt">
+  <div class="mbc-wrap">
+    <div class="mbc-head">
+      <div>
+        <span class="mbc-surtitre">Tous les scores</span>
+        <h2 class="mbc-titre">Résultats <span>du week-end</span></h2>
+        <p class="mbc-soustitre">Toutes les équipes du club, du mini-basket aux séniors</p>
+      </div>
+      <img class="mbc-sticker-titre" src="https://morieres-basket.club/wp-content/uploads/2026/09/sticker-calendrier.png" alt="" loading="lazy" aria-hidden="true">
+    </div>
+
+    <!-- Remplacé par la grille des scores dès que l'API répond -->
+    <div class="mbc-attente" id="mbcResultats">
+      <img class="mbc-sticker" src="https://morieres-basket.club/wp-content/uploads/2026/09/sticker-epuise.png" alt="La mascotte du club, sur le banc" loading="lazy">
+      <div class="mbc-attente-txt">
+        <div class="mbc-attente-t">Les scores arrivent</div>
+        <p>Les résultats du week-end s'affichent ici dès que les feuilles de match sont validées</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ÉQUIPES FANION : U18 ET SÉNIORS ============ -->
+<section class="mbc-section">
+  <div class="mbc-wrap">
+    <div class="mbc-head">
+      <div>
+        <span class="mbc-surtitre">Notre plus haut niveau</span>
+        <h2 class="mbc-titre">Nos équipes <span>fanion</span></h2>
+        <p class="mbc-soustitre">Les U18 en championnat régional, les Séniors en pré-régionale</p>
+      </div>
+      <img class="mbc-sticker-titre" src="https://morieres-basket.club/wp-content/uploads/2026/09/sticker-fier.png" alt="" loading="lazy" aria-hidden="true">
+    </div>
+
+    <div class="mbc-fanions">
+      <div class="mbc-fanion" data-fanion="u18">
+        <div class="mbc-fanion-head">
+          <div class="mbc-fanion-logo"><img src="https://morieres-basket.club/wp-content/uploads/2025/04/morieres-bc.png" alt=""></div>
+          <div>
+            <h3>U18 Masculins</h3>
+            <p class="mbc-fanion-meta">Régionale Division 2 · Phase 2 · Poule H · Coachs Nono et Pierro</p>
+          </div>
+        </div>
+
+        <div class="mbc-fanion-corps">
+          <div class="mbc-stats mbc-fanion-stats"></div>
+
+          <!-- Remplacé par le classement FFBB dès que l'API répond -->
+          <div class="mbc-attente mbc-fanion-classement">
+            <img class="mbc-sticker" src="https://morieres-basket.club/wp-content/uploads/2026/09/sticker-perplexe.png" alt="La mascotte du club, perplexe" loading="lazy">
+            <div class="mbc-attente-txt">
+              <div class="mbc-attente-t">Classement en cours de chargement</div>
+              <p>Les données de la FFBB arrivent dans un instant</p>
+            </div>
+          </div>
+
+          <div class="mbc-boutons">
+            <a href="https://morieres-basket.club/equipes/u18/" class="mbc-btn mbc-btn--ligne">La page de l'équipe</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mbc-fanion" data-fanion="seniors">
+        <div class="mbc-fanion-head">
+          <div class="mbc-fanion-logo"><img src="https://morieres-basket.club/wp-content/uploads/2025/04/morieres-bc.png" alt=""></div>
+          <div>
+            <h3>Séniors Masculins</h3>
+            <p class="mbc-fanion-meta">Pré-régionale masculine · Poule A · Coach-joueur Jé</p>
+          </div>
+        </div>
+
+        <div class="mbc-fanion-corps">
+          <div class="mbc-stats mbc-fanion-stats"></div>
+
+          <!-- Remplacé par le classement FFBB dès que l'API répond -->
+          <div class="mbc-attente mbc-fanion-classement">
+            <img class="mbc-sticker" src="https://morieres-basket.club/wp-content/uploads/2026/09/sticker-perplexe.png" alt="La mascotte du club, perplexe" loading="lazy">
+            <div class="mbc-attente-txt">
+              <div class="mbc-attente-t">Classement en cours de chargement</div>
+              <p>Les données de la FFBB arrivent dans un instant</p>
+            </div>
+          </div>
+
+          <div class="mbc-boutons">
+            <a href="https://morieres-basket.club/equipes/seniors/" class="mbc-btn mbc-btn--ligne">La page de l'équipe</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mbc-boutons mbc-fanions-boutons">
+      <a href="https://www.youtube.com/channel/UC-tkswecO7QoVZBxdkS3qIQ" class="mbc-btn">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        Suivre les matchs
+      </a>
+      <a href="https://morieres-basket.club/inscription/" class="mbc-btn mbc-btn--ligne">Rejoindre le club</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOS REELS ============ -->
+<!-- Derniers reels Instagram, lus au clic. La section n'apparaît que
+     s'il y a des reels. Code dans le dépôt : assets/reels-instagram.*
+     Pour la déplacer, couper-coller ces trois lignes ailleurs. -->
+<link rel="stylesheet" href="https://api.morieres-basket.club/assets/reels-instagram.css">
+<div class="mbc-reels" data-max="6"></div>
+<script src="https://api.morieres-basket.club/assets/reels-instagram.js" defer></script>
+
+<!-- ============ ACTUALITÉS ============ -->
+<section class="mbc-section mbc-section--alt">
+  <div class="mbc-wrap">
+    <div class="mbc-head">
+      <div>
+        <span class="mbc-surtitre">La vie du club</span>
+        <h2 class="mbc-titre">Dernières <span>actualités</span></h2>
+        <p class="mbc-soustitre" id="mbcActusSous">La vie du club, semaine après semaine</p>
+      </div>
+      <a href="https://morieres-basket.club/actus/" class="mbc-btn mbc-btn--ligne mbc-btn--petit">Toutes les actus</a>
+    </div>
+
+    <div class="mbc-grille3" id="mbcActus">
+      <a href="https://morieres-basket.club/noel-du-morieres-bc-bien-plus-quun-tournoi-un-vrai-moment-de-club/" class="mbc-carte">
+        <div class="mbc-carte-img"><img src="https://morieres-basket.club/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-15-at-15.06.27-1024x771.jpeg" alt="Tournoi de Noël du Morières Basket Club" loading="lazy"></div>
+        <div class="mbc-carte-corps">
+          <span class="mbc-carte-date">17 décembre 2025</span>
+          <span class="mbc-carte-titre">Noël du MBC, bien plus qu'un tournoi</span>
+          <span class="mbc-carte-lien">Lire la suite</span>
+        </div>
+      </a>
+      <a href="https://morieres-basket.club/%f0%9f%8e%83-les-u9-du-mbc-fetent-halloween-sur-le-parquet/" class="mbc-carte">
+        <div class="mbc-carte-img"><img src="https://morieres-basket.club/wp-content/uploads/2025/11/WhatsApp-Image-2025-10-29-at-21.50.05-300x226.jpeg" alt="Les U9 déguisés pour Halloween" loading="lazy"></div>
+        <div class="mbc-carte-corps">
+          <span class="mbc-carte-date">4 novembre 2025</span>
+          <span class="mbc-carte-titre">Les U9 fêtent Halloween sur le parquet</span>
+          <span class="mbc-carte-lien">Lire la suite</span>
+        </div>
+      </a>
+      <a href="https://morieres-basket.club/%f0%9f%94%b4%e2%9a%aa%ef%b8%8f-de-nouveaux-maillots-pour-nos-u13-et-u15/" class="mbc-carte">
+        <div class="mbc-carte-img"><img src="https://morieres-basket.club/wp-content/uploads/2025/10/WhatsApp-Image-2025-10-17-at-10.51.00-3-300x225.jpeg" alt="Nouveaux maillots U13 et U15" loading="lazy"></div>
+        <div class="mbc-carte-corps">
+          <span class="mbc-carte-date">17 octobre 2025</span>
+          <span class="mbc-carte-titre">De nouveaux maillots pour nos U13 et U15</span>
+          <span class="mbc-carte-lien">Lire la suite</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LE JEU DU CLUB + CLASSEMENT ============ -->
+<section class="mbc-section" id="shootout">
+  <div class="mbc-wrap">
+    <div class="mbc-jeu">
+      <div class="mbc-jeu-carte">
+        <div class="mbcjeu-txt">
+          <span class="mbc-jeu-sur">Le jeu du club</span>
+          <h2 class="mbc-jeu-t">MBC <span>Shootout</span></h2>
+          <p class="mbc-jeu-p">Soixante secondes pour enquiller un maximum de paniers. Ça se joue dans le navigateur, sur téléphone comme sur ordinateur, et tout le club se tire la bourre au classement.</p>
+          <ul class="mbcjeu-points">
+            <li><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 10.6V6h-2v7.4l5.2 3.1 1-1.7-4.2-2.2z"/></svg>60 secondes</li>
+            <li><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>Un défi chaque jour</li>
+            <li><svg viewBox="0 0 24 24"><path d="M4 21h5v-9H4zm5.5-11h5V3h-5zM15 21h5V7h-5z"/></svg>Catégorie contre catégorie</li>
+          </ul>
+        </div>
+        <div class="mbc-jeu-bas">
+          <div>
+            <a class="mbc-btn mbc-btn--blanc" href="https://jeu.morieres-basket.club/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Jouer maintenant
+            </a>
+            <span class="mbc-jeu-note">Gratuit, rien à installer</span>
+          </div>
+          <img class="mbc-jeu-masc" src="https://morieres-basket.club/wp-content/uploads/2026/09/sticker-fier.png" alt="" loading="lazy" aria-hidden="true">
+        </div>
+      </div>
+
+      <!-- Classement en direct. Code dans le dépôt : assets/classement-shootout.*
+           Le contenu ci-dessous reste affiché si le classement ne répond pas. -->
+      <link rel="stylesheet" href="https://api.morieres-basket.club/assets/classement-shootout.css">
+      <div class="mbc-classement-shootout" data-max="8">
+        <div class="mbc-classement-attente">
+          <strong>Le classement du club</strong>
+          <p>Records, défi du jour et duel des catégories. Fais une partie pour y entrer.</p>
+        </div>
+      </div>
+      <script src="https://api.morieres-basket.club/assets/classement-shootout.js" defer></script>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOUTIQUE DU CLUB ============ -->
+<!-- Visuels, prix et nombre d'articles lus en direct dans le catalogue
+     du partenaire. Code dans le dépôt : assets/bandeau-boutique.* -->
+<link rel="stylesheet" href="https://api.morieres-basket.club/assets/bandeau-boutique.css">
+<div class="mbc-bandeau-boutique" data-lien="https://morieres-basket.club/boutique/"></div>
+<script src="https://api.morieres-basket.club/assets/bandeau-boutique.js" defer></script>
+
+<!-- ============ PARTENAIRES ============ -->
+<section class="mbc-section">
+  <div class="mbc-wrap">
+    <div class="mbc-head">
+      <div>
+        <span class="mbc-surtitre">Ils nous soutiennent</span>
+        <h2 class="mbc-titre">Nos <span>partenaires</span></h2>
+        <p class="mbc-soustitre">Ils font briller le maillot rouge et blanc toute l'année</p>
+      </div>
+    </div>
+
+    <div class="mbc-sponsors">
+      <a href="https://www.iphoenix-reparation.com/" class="mbc-sponsor" title="iPhoenix Réparations" target="_blank" rel="noopener sponsored"><img src="https://morieres-basket.club/wp-content/uploads/2025/04/sponsors9.webp" alt="iPhoenix Réparations" loading="lazy"></a>
+      <a href="https://www.spa-negresko.fr/" class="mbc-sponsor" title="Spa Negresko" target="_blank" rel="noopener sponsored"><img src="https://morieres-basket.club/wp-content/uploads/2025/04/sponsors8.webp" alt="Spa Negresko" loading="lazy"></a>
+      <a href="https://morieres-basket.club/sponsors/" class="mbc-sponsor" title="Delorme &amp; Associés"><img src="https://morieres-basket.club/wp-content/uploads/2025/07/13.png" alt="Delorme &amp; Associés" loading="lazy"></a>
+      <a href="https://www.groupecredit2l.fr/" class="mbc-sponsor" title="Crédit 2L" target="_blank" rel="noopener sponsored"><img src="https://morieres-basket.club/wp-content/uploads/2025/04/sponsors7.webp" alt="Crédit 2L" loading="lazy"></a>
+      <a href="https://4mmereu-btp.fr/" class="mbc-sponsor" title="Mereu BTP" target="_blank" rel="noopener sponsored"><img src="https://morieres-basket.club/wp-content/uploads/2025/04/sponsors10.webp" alt="Mereu BTP" loading="lazy"></a>
+      <a href="https://pi-rh.fr/" class="mbc-sponsor" title="PI RH" target="_blank" rel="noopener sponsored"><img src="https://morieres-basket.club/wp-content/uploads/2025/04/sponsors1.webp" alt="PI RH" loading="lazy"></a>
+      <a href="https://ironbodyfit.com/nos-studios/avignon-nord-le-pontet/" class="mbc-sponsor" title="ironbodyfit Avignon Nord" target="_blank" rel="noopener sponsored"><img src="https://morieres-basket.club/wp-content/uploads/2025/04/sponsors3.webp" alt="ironbodyfit Avignon Nord" loading="lazy"></a>
+      <a href="https://chateausaintlaurent.com/" class="mbc-sponsor" title="Château Saint Laurent" target="_blank" rel="noopener sponsored"><img src="https://morieres-basket.club/wp-content/uploads/2025/04/sponsors2.webp" alt="Château Saint Laurent" loading="lazy"></a>
+      <a href="https://restaurantlapizza.fr/" class="mbc-sponsor" title="La Pizza Vedène" target="_blank" rel="noopener sponsored"><img src="https://morieres-basket.club/wp-content/uploads/2025/04/sponsors11.webp" alt="La Pizza Vedène" loading="lazy"></a>
+      <a href="https://maps.app.goo.gl/v12vWwX8CwCdEZDj7" class="mbc-sponsor" title="Le Gaïa" target="_blank" rel="noopener sponsored"><img src="https://morieres-basket.club/wp-content/uploads/2025/04/sponsors12.webp" alt="Le Gaïa" loading="lazy"></a>
+      <a href="https://morieres-basket.club/sponsors/" class="mbc-sponsor" title="BMV"><img src="https://morieres-basket.club/wp-content/uploads/2025/07/14.png" alt="BMV" loading="lazy"></a>
+      <a href="https://www.instagram.com/liloumarie_artist/" class="mbc-sponsor" title="Loo Mioo" target="_blank" rel="noopener sponsored"><img src="https://morieres-basket.club/wp-content/uploads/2025/08/15.png" alt="Loo Mioo" loading="lazy"></a>
+    </div>
+
+    <p class="mbc-soutien-t">Avec le soutien de</p>
+    <div class="mbc-sponsors mbc-sponsors--inst">
+      <a href="https://www.ville-moriereslesavignon.fr/" class="mbc-sponsor" title="Ville de Morières-lès-Avignon" target="_blank" rel="noopener sponsored"><img src="https://morieres-basket.club/wp-content/uploads/2025/04/sponsors6.webp" alt="Ville de Morières-lès-Avignon" loading="lazy"></a>
+      <a href="https://www.vauclusebasketball.com/" class="mbc-sponsor" title="Comité de Vaucluse de basket-ball" target="_blank" rel="noopener sponsored"><img src="https://morieres-basket.club/wp-content/uploads/2025/04/sponsors5.webp" alt="Comité de Vaucluse de basket-ball" loading="lazy"></a>
+      <a href="https://sudbasketball.fr/" class="mbc-sponsor" title="Ligue Sud de basket-ball" target="_blank" rel="noopener sponsored"><img src="https://morieres-basket.club/wp-content/uploads/2025/04/sponsors4.webp" alt="Ligue Sud de basket-ball" loading="lazy"></a>
+    </div>
+
+    <div class="mbc-centre">
+      <a href="https://morieres-basket.club/sponsors/" class="mbc-btn mbc-btn--ligne">Tous nos partenaires</a>
+      <a href="https://morieres-basket.club/devenir-partenaire" class="mbc-btn">Devenir partenaire</a>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.mbc-root -->
+<!-- Bandeau « en ce moment » du jeu (Halloween, Noël...) : il se pose
+     dans la carte rouge du Shootout et s'éteint tout seul à la date
+     de fin. Événements dans le dépôt : assets/evenements-jeu.js -->
+<script src="https://api.morieres-basket.club/assets/evenements-jeu.js" defer></script>
+
+<script>
+(function(){
+  var root = document.querySelector('.mbc-root');
+  if(!root) return;
+  var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Carrousel hero ---------- */
+  var slides = root.querySelectorAll('.mbc-slide');
+  var dots = document.getElementById('mbcDots');
+  var i = 0, timer = null;
+
+  slides.forEach(function(_, n){
+    var b = document.createElement('button');
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-label','Diapositive ' + (n+1));
+    b.setAttribute('aria-current', n === 0 ? 'true' : 'false');
+    b.addEventListener('click', function(){ go(n); relance(); });
+    dots.appendChild(b);
+  });
+  function go(n){
+    slides[i].classList.remove('on');
+    dots.children[i].setAttribute('aria-current','false');
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add('on');
+    dots.children[i].setAttribute('aria-current','true');
+  }
+  function relance(){
+    if(calme) return;
+    clearInterval(timer);
+    timer = setInterval(function(){ go(i+1); }, 6000);
+  }
+  relance();
+
+  /* ---------- Carrousel de billets ---------- */
+  var fleches;
+  var rail = document.getElementById('mbcBillets');
+  var gauche = document.getElementById('mbcBilletsPrev');
+  var droite = document.getElementById('mbcBilletsNext');
+  if(rail && gauche && droite){
+    function pas(){
+      var b = rail.querySelector('.mbc-billet');
+      return b ? b.offsetWidth + 18 : 352;
+    }
+    fleches = function(){
+      gauche.disabled = rail.scrollLeft < 8;
+      droite.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8;
+    }
+    gauche.addEventListener('click', function(){ manuel(); rail.scrollBy({left: -pas(), behavior: calme ? 'auto' : 'smooth'}); });
+    droite.addEventListener('click', function(){ manuel(); rail.scrollBy({left: pas(), behavior: calme ? 'auto' : 'smooth'}); });
+    rail.addEventListener('scroll', fleches, {passive:true});
+    window.addEventListener('resize', fleches);
+    fleches();
+
+    /* ---------- Défilement automatique ----------
+       Avance d'un billet toutes les 5 secondes, revient au début
+       une fois arrivé au bout. Ne tourne que si le rail déborde,
+       que la section est visible, et que l'utilisateur n'interagit pas. */
+    var minuteur = null, enPause = false, reprise = null, visible = false;
+
+    function deborde(){
+      return rail.scrollWidth - rail.clientWidth > 8;
+    }
+    function avancer(){
+      if(enPause || !visible || !deborde()) return;
+      var fin = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 8;
+      rail.scrollTo({ left: fin ? 0 : rail.scrollLeft + pas(), behavior: 'smooth' });
+    }
+    function demarrer(){
+      if(calme || minuteur) return;       // respecte les préférences d'animation réduite
+      minuteur = setInterval(avancer, 5000);
+    }
+    function pause(){
+      enPause = true;
+      clearTimeout(reprise);
+    }
+    function reprendre(delai){
+      clearTimeout(reprise);
+      reprise = setTimeout(function(){ enPause = false; }, delai || 1500);
+    }
+    /* une action manuelle suspend le défilement plus longtemps */
+    function manuel(){ pause(); reprendre(12000); }
+
+    rail.addEventListener('mouseenter', pause);
+    rail.addEventListener('mouseleave', function(){ reprendre(1500); });
+    rail.addEventListener('focusin', pause);
+    rail.addEventListener('focusout', function(){ reprendre(1500); });
+    rail.addEventListener('touchstart', manuel, {passive:true});
+    rail.addEventListener('wheel', manuel, {passive:true});
+
+    /* on ne fait défiler que si le bloc est à l'écran */
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entrees){
+        visible = entrees[0].isIntersecting;
+      }, {threshold:.25}).observe(rail);
+    } else {
+      visible = true;
+    }
+    demarrer();
+  }
+
+  /* ---------- Bandeau live ----------
+     Vérifié au chargement, puis toutes les minutes, et à chaque
+     retour sur l'onglet. Sans cela, quelqu'un qui ouvre la page
+     avant le coup d'envoi ne verrait jamais le bandeau apparaître.
+     Aucun appel quand l'onglet est en arrière-plan. */
+  function verifierLive(){
+    if(document.visibilityState && document.visibilityState !== 'visible') return;
+    fetch('https://api.morieres-basket.club/api/live')
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var zone = document.getElementById('mbcLive');
+      if(!zone) return;
+      if(!d || !d.live){ zone.classList.remove('on'); return; }
+      {
+        /* La fonction renvoie titre et equipe. On accepte aussi
+           title et url, au cas où elle évoluerait. */
+        var titre = d.titre || d.title || null;
+        var equipe = d.equipe || null;
+        var texte = titre
+          ? (equipe ? equipe + ' · ' + titre : titre)
+          : (equipe ? equipe + ' en direct' : 'Match en cours sur la chaîne du club');
+        document.getElementById('mbcLiveTxt').textContent = texte;
+        if(d.url || d.lien) document.getElementById('mbcLiveLien').href = d.url || d.lien;
+        zone.classList.add('on');
+      }
+    })
+    .catch(function(){ /* injoignable : on laisse le bandeau en l'état */ });
+  }
+  verifierLive();
+  setInterval(verifierLive, 60000);
+  document.addEventListener('visibilitychange', verifierLive);
+
+  /* =========================================================
+     Données FFBB en direct
+     Le HTML statique de la page sert de secours : si l'appel
+     échoue, on ne touche à rien et le visiteur voit quand même
+     un contenu correct.
+     ========================================================= */
+  var API = 'https://api.morieres-basket.club/api/equipe';
+  /* L'équipe fanion est retrouvée par son nom via /api/club, comme sur
+     les pages équipe : l'engagement change à chaque phase et chaque
+     saison. L'identifiant ci-dessous ne sert qu'en secours. */
+  var FANIONS = [
+    { cle: 'u18',     libelle: 'U18 Masculins',     secours: '200000005438223', coachs: 'Coachs Nono et Pierro', billets: true },
+    { cle: 'seniors', libelle: 'Séniors Masculins', secours: '200000005373941', coachs: 'Coach-joueur Jé' }
+  ];
+
+  function el(html){
+    var d = document.createElement('div');
+    d.innerHTML = html.trim();
+    return d.firstChild;
+  }
+  function txt(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  /* Les noms FFBB sont longs et tiennent mal sur un billet.
+     On applique d'abord des raccourcis maison pour les adversaires
+     connus, puis des règles générales. Ajouter une ligne ici suffit
+     à traiter un nouvel adversaire. */
+  var RACCOURCIS = [
+    { motif: /avignon\s*\/\s*pontet|^union sportive avignon/i, court: 'USAP Avignon' },
+    { motif: /arlesien|arlésien/i,                                court: 'BC Arlésien' },
+    { motif: /pays salonais|psb\s*13/i,                           court: 'PSB 13' },
+    { motif: /^ail de /i,                                         court: 'AIL Rousset' },
+    { motif: /lasa/i,                                             court: 'LASA BC' },
+    { motif: /sorgues/i,                                          court: 'Sorgues BC' },
+    { motif: /thorois|le thor/i,                                  court: 'Le Thor' },
+    { motif: /entraigues/i,                                       court: 'Entraigues' },
+    { motif: /isle.?sur.?sorgue|l'isle/i,                         court: "L'Isle-sur-Sorgue" },
+    { motif: /chateaurenard|châteaurenard/i,                      court: 'Châteaurenard' },
+    { motif: /monteux/i,                                          court: 'Monteux' },
+    { motif: /vedene|védène/i,                                    court: 'Védène' },
+    { motif: /pertuis/i,                                          court: 'Pertuis' },
+    { motif: /bollene|bollène/i,                                  court: 'Bollène' },
+    { motif: /orange/i,                                           court: 'Orange' },
+    { motif: /rousset/i,                                          court: 'AIL Rousset' },
+    { motif: /carpentras/i,                                       court: 'Carpentras' },
+    { motif: /cavaillon/i,                                        court: 'Cavaillon' },
+    { motif: /apt\b/i,                                            court: 'Apt' },
+    { motif: /serignan|sérignan/i,                              court: 'Sérignan' },
+    { motif: /montfavet/i,                                      court: 'Montfavet' },
+    { motif: /^morieres basket/i,                               court: 'Morières BC' },
+    { motif: /vitrolles/i,                                       court: 'Vitrolles' },
+    { motif: /fos provence|fos.sur.mer/i,                        court: 'Fos Provence' }
+  ];
+
+  function nomCourt(nom){
+    if(!nom) return '';
+    for(var i = 0; i < RACCOURCIS.length; i++){
+      if(RACCOURCIS[i].motif.test(nom)) return RACCOURCIS[i].court;
+    }
+    // sigle entre parenthèses, ex. "... (PSB 13) - 2"
+    var paren = nom.match(/\(([^)]{2,18})\)/);
+    var base = paren ? paren[1] : nom;
+    // on enlève le numéro d'équipe en fin de nom
+    base = base.replace(/\s*-\s*\d+\s*$/, '').replace(/\s+/g, ' ').trim();
+    // en dernier recours, on coupe proprement sur un mot
+    if(base.length > 22){
+      var mots = base.split(' '), sortie = '';
+      for(var j = 0; j < mots.length; j++){
+        if((sortie + ' ' + mots[j]).trim().length > 22) break;
+        sortie = (sortie + ' ' + mots[j]).trim();
+      }
+      base = sortie || base.slice(0, 22);
+    }
+    return base;
+  }
+
+  function billet(m){
+    var or   = m.miseEnAvant && m.miseEnAvant.style === 'or';
+    // la souche perforée devient une étiquette verticale pour un match
+    // de coupe ou un match mis en avant
+    var etiquette = m.coupe ? 'Coupe' : (m.miseEnAvant ? m.miseEnAvant.label : null);
+    var souche = etiquette
+      ? '<div class="mbc-souche mbc-souche--tag">' + txt(etiquette) + '</div>'
+      : '<div class="mbc-souche" aria-hidden="true"></div>';
+    var logo = m.logoAdversaire ? '<img class="mbc-billet-logo" src="' + txt(m.logoAdversaire) + '" alt="" loading="lazy">' : '';
+    var bas  = m.joue && m.score
+      ? '<div class="mbc-billet-score">' + txt(m.score.texte) + '</div>'
+      : '';
+    return el(
+      '<article class="mbc-billet' + (or ? ' mbc-billet--or' : '') + (m.coupe ? ' mbc-billet--coupe' : '') + '">' +
+        '<div class="mbc-billet-haut">' + souche +
+          '<div class="mbc-billet-date">' +
+            '<span class="mbc-billet-jour">' + txt(m.date.jour) + '</span>' +
+            '<span class="mbc-billet-num">' + txt(m.date.num) + '</span>' +
+            '<span class="mbc-billet-mois">' + txt(m.date.mois) + '</span>' +
+            '<span class="mbc-billet-h">' + txt(m.date.heure) + '</span>' +
+          '</div>' +
+          '<div class="mbc-billet-corps">' +
+            '<div class="mbc-billet-eq">' + txt(m.equipe || 'Morières Basket') + '<br>' + txt(nomCourt(m.adversaire)) + '</div>' +
+            logo + bas +
+            '<div class="mbc-billet-salle">' + txt(m.salle || 'Gymnase P. Perdiguier') + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mbc-billet-bande">' + txt(m.competitionCourte || 'Régionale masculine U18 D2') + '</div>' +
+      '</article>'
+    );
+  }
+
+  function carte(libelle, valeur, suffixe){
+    return '<div class="mbc-stat">' +
+      '<div class="mbc-stat-l">' + txt(libelle) + '</div>' +
+      '<div class="mbc-stat-v">' + txt(valeur) + (suffixe ? ' <small>' + txt(suffixe) + '</small>' : '') + '</div>' +
+    '</div>';
+  }
+
+  function rendre(d, f){
+    try { rendreVraiment(d, f); }
+    catch(e){ if(window.console) console.warn('MBC : rendu interrompu, contenu statique conservé', e); }
+  }
+
+  function rendreVraiment(d, f){
+    if(!d || !d.equipe) return;
+    var boite = document.querySelector('[data-fanion="' + f.cle + '"]');
+    if(!boite) return;
+
+    /* --- bandeau de la carte --- */
+    var meta = boite.querySelector('.mbc-fanion-meta');
+    if(meta && d.equipe.competition){
+      meta.textContent = d.equipe.competition +
+        (d.equipe.poule ? ' · ' + d.equipe.poule : '') +
+        ' · ' + f.coachs;
+    }
+
+    /* --- billets des prochaines réceptions (U18 seulement, en secours
+       de /api/receptions qui couvre toutes les équipes) --- */
+    var rail = document.getElementById('mbcBillets');
+    if(f.billets && rail && !rail.getAttribute('data-toutes') && d.receptions && d.receptions.length){
+      var lot = document.createDocumentFragment();
+      d.receptions.forEach(function(m){
+        m.competitionCourte = /^RMU18-2/.test(d.equipe.code || '') ? 'Régionale masculine U18 D2' : d.equipe.competition;
+        var b = billet(m);
+        if(b) lot.appendChild(b);
+      });
+      if(lot.childNodes.length){
+        rail.innerHTML = '';
+        rail.appendChild(lot);
+        if(typeof fleches === 'function') fleches();
+      }
+    }
+
+    /* --- indicateurs, selon l'état --- */
+    var stats = boite.querySelector('.mbc-fanion-stats');
+    var r = d.resume || {};
+    if(stats){
+      var h = '';
+      if(d.etat === 'avant-saison'){
+        h += carte("Coup d'envoi", r.premierMatch ? r.premierMatch.num + ' ' + r.premierMatch.mois : '-');
+        h += carte('Équipes', r.equipesDansLaPoule || '-');
+        h += carte('Journées', r.journees || '-');
+        h += carte('À domicile', r.aDomicile || '-', 'sur ' + (r.journees || '-'));
+      } else {
+        h += carte('Classement', r.position ? r.position + (r.position === 1 ? 'er' : 'e') : '-');
+        h += carte('Bilan', r.bilan ? r.bilan.v + 'V ' + r.bilan.d + 'D' : '-');
+        h += carte('Journées', (r.joues || 0) + '/' + (r.journees || '-'));
+        h += carte('Série', r.serie ? r.serie.texte : '-');
+      }
+      stats.innerHTML = h;
+    }
+
+    /* --- classement : 8 lignes au plus pour que les deux cartes restent
+       de taille voisine. Si on est plus bas, le haut du tableau puis
+       notre voisinage. --- */
+    var zoneCl = boite.querySelector('.mbc-fanion-classement');
+    if(zoneCl && d.classement && d.classement.length){
+      var cl = d.classement, MAX = 8, vues = cl;
+      if(cl.length > MAX){
+        var ici = -1;
+        cl.forEach(function(c, n){ if(c.nous) ici = n; });
+        if(ici < MAX - 1) vues = cl.slice(0, MAX);
+        else vues = cl.slice(0, 3).concat([null], cl.slice(Math.max(3, ici - 2), Math.min(cl.length, ici + 2)));
+      }
+      var lignes = vues.map(function(c){
+        if(!c) return '<tr class="mbc-ellipse"><td colspan="5">···</td></tr>';
+        return '<tr' + (c.nous ? ' class="mbc-nous"' : '') + '>' +
+          '<td>' + txt(c.position) + '</td>' +
+          '<td>' + txt(nomCourt(c.equipe)) + '</td>' +
+          '<td>' + txt(c.points) + '</td>' +
+          '<td>' + txt(c.gagnes) + '</td>' +
+          '<td>' + txt(c.perdus) + '</td>' +
+        '</tr>';
+      }).join('');
+      var tableau = document.createElement('div');
+      tableau.className = 'mbc-fanion-classement';
+      tableau.innerHTML =
+        '<table class="mbc-classement"><thead><tr>' +
+          '<th>#</th><th>Équipe</th><th>Pts</th><th>V</th><th>D</th>' +
+        '</tr></thead><tbody>' + lignes + '</tbody></table>' +
+        '<p class="mbc-maj">Source FFBB, mise à jour automatique</p>';
+      zoneCl.replaceWith(tableau);
+    } else if(zoneCl){
+      /* Début de phase : pas encore de classement publié. */
+      var t = zoneCl.querySelector('.mbc-attente-t');
+      var p = zoneCl.querySelector('.mbc-attente-txt p');
+      if(t) t.textContent = 'Classement après la première journée';
+      if(p) p.textContent = r.premierMatch
+        ? 'Coup d\'envoi de la phase le ' + r.premierMatch.jour + ' ' + r.premierMatch.num + ' ' + r.premierMatch.mois
+        : 'Il apparaîtra ici dès que la FFBB le publiera';
+    }
+  }
+
+  /* =========================================================
+     Actualités depuis Instagram
+     Le HTML statique sert de secours : si Instagram bloque,
+     les articles du blog restent affichés.
+     ========================================================= */
+  var STICKERS = 'https://morieres-basket.club/wp-content/uploads/2026/09/';
+  var API_IG = 'https://api.morieres-basket.club/api/instagram';
+  var PROXY_IG = 'https://api.morieres-basket.club';
+
+  var PICTO_IG = '<svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zm0 5.68a4.16 4.16 0 100 8.32 4.16 4.16 0 000-8.32zm0 6.86a2.7 2.7 0 110-5.4 2.7 2.7 0 010 5.4zm5.29-6.98a.97.97 0 11-1.94 0 .97.97 0 011.94 0z"/></svg>';
+
+  /* Sur Instagram les émojis servent de puces en début de ligne.
+     Une fois les sauts de ligne écrasés, ils se retrouvent au milieu
+     du texte et cassent la lecture. On les retire des extraits.
+     Les titres, eux, sont déjà nettoyés côté API. */
+  var EMOJIS_EXTRAIT = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE00}-\u{FE0F}\u{1F1E6}-\u{1F1FF}\u{200D}\u{20E3}]/gu;
+
+  function sansEmojis(t){
+    return (t || '')
+      .replace(EMOJIS_EXTRAIT, ' ')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+
+  function couper(t, max){
+    t = sansEmojis((t || '').replace(/\s+/g, ' '));
+    if(t.length <= max) return t;
+    var c = t.slice(0, max);
+    var esp = c.lastIndexOf(' ');
+    c = (esp > max * 0.6 ? c.slice(0, esp) : c);
+    // pas de ponctuation ni de tiret orphelin avant les points de suite
+    c = c.replace(/[\s,;:.!?\-–—/|]+$/, '');
+    return c + '...';
+  }
+
+  function cartePost(p){
+    var img = p.image ? PROXY_IG + p.image : null;
+    return '<a href="' + txt(p.lien) + '" class="mbc-carte mbc-carte-ig" target="_blank" rel="noopener">' +
+      (img
+        ? '<div class="mbc-carte-img"><img src="' + txt(img) + '" alt="' + txt(p.alt || p.titre) + '" loading="lazy"></div>'
+        : '') +
+      '<div class="mbc-carte-corps">' +
+        '<span class="mbc-carte-date">' + txt(p.date ? p.date.texte : '') + '</span>' +
+        '<span class="mbc-carte-titre">' + txt(couper(p.titre, 70)) + '</span>' +
+        (p.texte ? '<span class="mbc-carte-txt">' + txt(couper(p.texte, 110)) + '</span>' : '') +
+        '<span class="mbc-carte-src">' + PICTO_IG + 'Voir sur Instagram</span>' +
+      '</div>' +
+    '</a>';
+  }
+
+  fetch(API_IG + '?n=3')
+    .then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function(d){
+      if(!d || !d.posts || !d.posts.length) return;
+      var zone = document.getElementById('mbcActus');
+      if(!zone) return;
+      var html = d.posts.map(cartePost).join('');
+      if(!html) return;
+      zone.innerHTML = html;
+      var sous = document.getElementById('mbcActusSous');
+      if(sous && d.compte) sous.textContent = 'Directement depuis @' + d.compte.pseudo;
+    })
+    .catch(function(e){
+      if(window.console) console.warn('MBC : Instagram indisponible, articles du blog conservés', e);
+    });
+
+  /* =========================================================
+     Réceptions de TOUTES les équipes du club
+     Une seule requête, l'agrégation est faite côté serveur.
+     Si elle échoue, le bloc garde les billets statiques.
+     ========================================================= */
+  fetch('https://api.morieres-basket.club/api/receptions?jours=30&max=8')
+    .then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function(d){
+      if(!d || !d.receptions || !d.receptions.length) return;
+      var rail = document.getElementById('mbcBillets');
+      if(!rail) return;
+      var lot = document.createDocumentFragment();
+      d.receptions.forEach(function(m){
+        m.competitionCourte = m.competitionCourte || '';
+        var b = billet(m);
+        if(b) lot.appendChild(b);
+      });
+      if(!lot.childNodes.length) return;
+      rail.innerHTML = '';
+      rail.appendChild(lot);
+      rail.setAttribute('data-toutes', '1');
+      if(typeof fleches === 'function') fleches();
+
+      // la note ne sert plus si toutes les équipes sont engagées
+      var note = document.querySelector('.mbc-note');
+      if(note){
+        note.textContent = d.equipesEngagees >= 11
+          ? 'Toutes les équipes du club, mises à jour automatiquement depuis la FFBB.'
+          : 'Les rencontres des équipes départementales s\'afficheront ici dès la publication des calendriers par le comité de Vaucluse.';
+      }
+    })
+    .catch(function(e){ if(window.console) console.warn('MBC : réceptions indisponibles', e); });
+
+  /* "à Le Thor" devient "au Thor", "à Les Angles" devient "aux Angles" */
+  function lieu(domicile, adv){
+    var n = nomCourt(adv);
+    if(domicile) return 'contre ' + n;
+    if(/^Le\s/.test(n))  return 'au '  + n.slice(3);
+    if(/^Les\s/.test(n)) return 'aux ' + n.slice(4);
+    return 'à ' + n;
+  }
+
+  /* =========================================================
+     Résultats du dernier week-end, TOUTES les équipes du club.
+     Si l'appel échoue ou ne renvoie rien, le bloc d'attente
+     statique reste affiché.
+     ========================================================= */
+  fetch('https://api.morieres-basket.club/api/resultats')
+    .then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function(d){
+      var zone = document.getElementById('mbcResultats');
+      if(!zone || !d || !d.resultats || !d.resultats.length) return;
+
+      var cartes = d.resultats.map(function(m){
+        var attente = m.enAttenteFeuille;
+        var eq = (m.equipe || '').replace(/\s+Masculins?$|\s+Féminines?$/i, '');
+        return '<div class="mbc-res-c' + (m.resultat === 'V' ? ' win' : '') + '">' +
+          '<div class="mbc-res-eq">' + txt(eq) + '</div>' +
+          '<div class="mbc-res-adv">' + txt(lieu(m.domicile, m.adversaire)) + '</div>' +
+          '<div class="mbc-res-score">' + (attente ? 'En attente' : txt(m.score ? m.score.texte : '-')) + '</div>' +
+        '</div>';
+      }).join('');
+
+      var grille = document.createElement('div');
+      grille.id = 'mbcResultats';
+      grille.className = 'mbc-res';
+      grille.innerHTML = cartes;
+      zone.replaceWith(grille);
+
+      // Bandeau de victoire : une seule victoire nommée, plusieurs comptées
+      var v = d.resultats.filter(function(m){ return m.resultat === 'V'; });
+      if(v.length){
+        var titre, detail;
+        if(v.length === 1){
+          var eq1 = (v[0].equipe || '').replace(/\s+Masculins?$|\s+Féminines?$/i, '');
+          titre = 'Victoire des ' + eq1;
+          detail = txt(v[0].score ? v[0].score.texte : '') + ' ' + txt(lieu(v[0].domicile, v[0].adversaire));
+        } else {
+          titre = v.length + ' victoires ce week-end';
+          detail = v.map(function(m){
+            return txt((m.equipe || '').replace(/\s+Masculins?$|\s+Féminines?$/i, ''));
+          }).join(', ');
+        }
+        var fete = document.createElement('div');
+        fete.className = 'mbc-victoire';
+        fete.innerHTML =
+          '<img class="mbc-sticker" src="' + STICKERS + 'sticker-triomphe.png" alt="" loading="lazy">' +
+          '<div><div class="mbc-victoire-t">' + txt(titre) + '</div><p>' + detail + '</p></div>';
+        grille.parentNode.insertBefore(fete, grille);
+      }
+    })
+    .catch(function(e){ if(window.console) console.warn('MBC : résultats indisponibles', e); });
+
+  fetch('https://api.morieres-basket.club/api/club')
+    .then(function(res){ return res.ok ? res.json() : Promise.reject(res.status); })
+    .then(function(club){ return (club && club.equipes) || []; }, function(){ return []; })
+    .then(function(equipes){
+      FANIONS.forEach(function(f){
+        var eq = equipes.filter(function(e){ return e.libelle === f.libelle; })[0];
+        var id = eq && eq.id ? eq.id : f.secours;
+        fetch(API + '?id=' + encodeURIComponent(id))
+          .then(function(res){ return res.ok ? res.json() : Promise.reject(res.status); })
+          .then(function(d){ rendre(d, f); })
+          .catch(function(e){ if(window.console) console.warn('MBC : données FFBB indisponibles (' + f.libelle + ')', e); });
+      });
+    });
+})();
+</script>
+
+</body>
+</html>
