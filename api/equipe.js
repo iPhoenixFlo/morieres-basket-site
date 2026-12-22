@@ -343,6 +343,8 @@ function logoUrl(id) {
   return id ? `${FFBB_API}/assets/${id}?width=96&height=96&fit=inside&format=webp` : null;
 }
 
+const ADVERSAIRE_INCONNU = "Adversaire à confirmer";
+
 function transformer(engagement, poule) {
   const brutes = Array.isArray(poule?.rencontres) ? poule.rencontres : [];
   const monEngagement = String(engagement?.id || "");
@@ -404,7 +406,7 @@ function transformer(engagement, poule) {
       journee: r.numeroJournee ?? null,
       date: dateFmt,
       domicile,
-      adversaire: adversaire || "Adversaire à confirmer",
+      adversaire: adversaire || ADVERSAIRE_INCONNU,
       logoAdversaire: logoAdv,
       salle: r?.salle?.libelle || null,
       commune: r?.salle?.commune?.libelle || null,
@@ -505,6 +507,40 @@ function transformer(engagement, poule) {
     calendrier: matchs,
     classement,
     majLe: new Date().toISOString(),
+  };
+}
+
+/**
+ * Repère les tours de coupe dont l'équipe est exemptée.
+ *
+ * La FFBB crée une rencontre sans adversaire, qui ne sera jamais jouée.
+ * Tant que la date est à venir, l'adversaire peut encore être désigné :
+ * on garde "Adversaire à confirmer". Une fois la date passée sans
+ * adversaire, c'est une exemption : ni résultat à attendre, ni match à
+ * venir. Le match reste au calendrier, marqué "exempt".
+ *
+ * Appliqué à la lecture et non dans transformer() : les données déposées
+ * par le collecteur peuvent dater d'avant le jour du match.
+ */
+function marquerExemptions(data) {
+  if (!Array.isArray(data?.calendrier)) return data;
+  const maintenant = Date.now();
+  const estExempt = (m) =>
+    !m.joue &&
+    (!m.adversaire || m.adversaire === ADVERSAIRE_INCONNU) &&
+    !!m.date?.timestamp && m.date.timestamp < maintenant;
+  if (!data.calendrier.some(estExempt)) return data;
+
+  const sansExempts = (liste) => (liste || []).filter((m) => !estExempt(m));
+  const receptions = sansExempts(data.receptions);
+  return {
+    ...data,
+    calendrier: data.calendrier.map((m) =>
+      estExempt(m) ? { ...m, adversaire: "Exempt", exempt: true, enAttenteFeuille: false } : m
+    ),
+    receptions,
+    prochains: sansExempts(data.prochains),
+    resume: { ...data.resume, prochaineReception: receptions[0] || null },
   };
 }
 
@@ -642,7 +678,7 @@ export default async function handler(req, res) {
         res.setHeader("Cache-Control", "public, s-maxage=600, stale-while-revalidate=86400");
         res.setHeader("X-MBC-Cache", "collecte");
         res.setHeader("X-MBC-Age-Minutes", String(age ?? ""));
-        res.status(200).json({ ...entree.charge, collecteLe: entree.collecteLe, ageMinutes: age });
+        res.status(200).json({ ...marquerExemptions(entree.charge), collecteLe: entree.collecteLe, ageMinutes: age });
         return;
       }
       /* Cache encore vide : on continue vers la FFBB. Ça couvre la période
@@ -658,7 +694,7 @@ export default async function handler(req, res) {
   if (enMemoire && Date.now() - enMemoire.t < MEMO_MS && !debug) {
     res.setHeader("Cache-Control", "public, s-maxage=1800, stale-while-revalidate=86400");
     res.setHeader("X-MBC-Cache", "memoire");
-    res.status(200).json(enMemoire.data);
+    res.status(200).json(marquerExemptions(enMemoire.data));
     return;
   }
 
@@ -671,7 +707,7 @@ export default async function handler(req, res) {
 
     res.setHeader("Cache-Control", "public, s-maxage=1800, stale-while-revalidate=86400");
     res.setHeader("X-MBC-Cache", "frais");
-    res.status(200).json(data);
+    res.status(200).json(marquerExemptions(data));
   } catch (e) {
     // Filet de sécurité : si on a une version en mémoire, on la sert
     // plutôt que de casser la page, même si elle est périmée.
@@ -680,7 +716,7 @@ export default async function handler(req, res) {
       // moins d'appels partis vers un pare-feu qui les refuse de toute façon.
       res.setHeader("Cache-Control", "public, s-maxage=1800");
       res.setHeader("X-MBC-Cache", "perime");
-      res.status(200).json({ ...enMemoire.data, perime: true, erreur: e.message });
+      res.status(200).json({ ...marquerExemptions(enMemoire.data), perime: true, erreur: e.message });
       return;
     }
     res.setHeader("Cache-Control", "no-store");

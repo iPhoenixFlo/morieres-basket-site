@@ -149,6 +149,7 @@
   function ligneCal(m) {
     var sc = "-", cl = "";
     if (m.joue && m.score) { sc = m.score.texte; cl = m.resultat === "V" ? " v" : ""; }
+    else if (m.exempt) { sc = "exempt"; }
     else if (m.enAttenteFeuille) { sc = "en attente"; }
     var d = m.date || {};
     return "<tr" + (m.domicile ? ' class="dom"' : "") + ">" +
